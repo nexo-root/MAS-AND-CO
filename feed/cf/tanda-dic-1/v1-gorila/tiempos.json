@@ -1,32 +1,32 @@
 [
  {
   "f": 1,
-  "ini": 0.104,
-  "fin": 2.292,
+  "ini": 0.0,
+  "fin": 2.264,
   "texto": "Casi la mitad de la gente no ve al gorila."
  },
  {
   "f": 2,
-  "ini": 3.315,
-  "fin": 17.731,
+  "ini": 2.38,
+  "fin": 15.291,
   "texto": "En mil novecientos noventa y nueve, dos psicólogos pidieron contar los pases de un equipo de básquet. En medio del video pasaba una persona disfrazada de gorila, se paraba en el centro y se iba. Casi la mitad no lo vio."
  },
  {
   "f": 3,
-  "ini": 18.75,
-  "fin": 21.78,
+  "ini": 15.384,
+  "fin": 18.077,
   "texto": "No estaban distraídos: estaban mirando otra cosa."
  },
  {
   "f": 4,
-  "ini": 22.799,
-  "fin": 31.399,
+  "ini": 18.112,
+  "fin": 25.96,
   "texto": "Con tu negocio pasa igual. Si el cliente busca y encuentra otra cosa primero, tu negocio es el gorila: estaba ahí y no lo vio."
  },
  {
   "f": 5,
-  "ini": 32.418,
-  "fin": 37.12,
+  "ini": 26.053,
+  "fin": 31.765,
   "texto": "Escribinos la palabra GORILA y te mostramos cómo quedaría la página web de tu negocio."
  }
 ]
