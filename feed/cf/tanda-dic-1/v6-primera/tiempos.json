@@ -1,38 +1,38 @@
 [
  {
-  "f": 1,
+  "f": "F1",
   "ini": 0.0,
-  "fin": 3.68,
+  "fin": 4.307,
   "texto": "Tu cerebro decide si confiás en alguien en una décima de segundo."
  },
  {
-  "f": 2,
-  "ini": 3.796,
-  "fin": 16.127,
+  "f": "F2",
+  "ini": 4.911,
+  "fin": 19.749,
   "texto": "En dos mil cinco, en la Universidad de Princeton, mostraron durante un solo segundo las caras de dos candidatos a senador. Con eso, la gente adivinó quién ganó en casi siete de cada diez elecciones."
  },
  {
-  "f": 3,
-  "ini": 16.452,
-  "fin": 28.468,
+  "f": "F3",
+  "ini": 20.445,
+  "fin": 32.763,
   "texto": "Un año después, bajaron el tiempo a una décima de segundo. Ya tenían opinión: si parecía confiable, si parecía capaz. Y darles más tiempo casi no cambió lo que pensaban."
  },
  {
-  "f": 4,
-  "ini": 28.793,
-  "fin": 42.992,
+  "f": "F4",
+  "ini": 33.367,
+  "fin": 47.264,
   "texto": "Con las páginas web pasa lo mismo. Midieron cuánto tarda alguien en decidir si una página le gusta: cincuenta milésimas de segundo. Y esa primera opinión coincidía con la que se armaban después de mirarla con calma."
  },
  {
-  "f": 5,
-  "ini": 43.375,
-  "fin": 53.07,
+  "f": "F5",
+  "ini": 48.216,
+  "fin": 58.7,
   "texto": "Tu negocio también tiene una primera impresión: lo que aparece cuando alguien lo busca. Si aparece una foto torcida, o directamente nada, ya decidieron."
  },
  {
-  "f": 6,
-  "ini": 53.395,
-  "fin": 59.536,
+  "f": "F6",
+  "ini": 59.211,
+  "fin": 64.784,
   "texto": "Escribinos la palabra PRIMERA y te mostramos cómo quedaría la página web de tu negocio."
  }
 ]

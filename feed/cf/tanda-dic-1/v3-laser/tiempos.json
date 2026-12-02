@@ -1,26 +1,26 @@
 [
  {
-  "f": 1,
+  "f": "F1",
   "ini": 0.0,
-  "fin": 3.947,
+  "fin": 3.773,
   "texto": "Alguien pagó catorce dólares con ochenta y tres por un láser roto."
  },
  {
-  "f": 2,
-  "ini": 4.122,
-  "fin": 18.077,
+  "f": "F2",
+  "ini": 4.725,
+  "fin": 20.712,
   "texto": "Fue la primera cosa que se vendió en eBay, en mil novecientos noventa y cinco. Su dueño era Pierre Omidyar, el fundador, y le avisó al comprador que estaba roto. El comprador contestó que coleccionaba punteros láser rotos."
  },
  {
-  "f": 3,
-  "ini": 18.158,
-  "fin": 24.927,
+  "f": "F3",
+  "ini": 21.408,
+  "fin": 27.736,
   "texto": "Si hay un comprador para eso, hay uno para lo que vendés vos. La única diferencia es que tiene que encontrarte."
  },
  {
-  "f": 4,
-  "ini": 24.973,
-  "fin": 30.232,
+  "f": "F4",
+  "ini": 28.432,
+  "fin": 34.133,
   "texto": "Escribinos la palabra LÁSER y te mostramos cómo quedaría la página web de tu negocio."
  }
 ]

@@ -1,32 +1,32 @@
 [
  {
-  "f": 1,
+  "f": "F1",
   "ini": 0.0,
-  "fin": 4.574,
+  "fin": 3.796,
   "texto": "Una página web de una sola pantalla juntó más de un millón de dólares."
  },
  {
-  "f": 2,
-  "ini": 4.656,
-  "fin": 14.687,
+  "f": "F2",
+  "ini": 4.307,
+  "fin": 15.615,
   "texto": "En dos mil cinco, un estudiante británico, Alex Tew, necesitaba plata para la facultad. Armó una página con un millón de píxeles y vendió cada uno a un dólar."
  },
  {
-  "f": 3,
-  "ini": 14.757,
-  "fin": 19.9,
+  "f": "F3",
+  "ini": 15.999,
+  "fin": 21.13,
   "texto": "Sin tienda, sin local, sin nada más. Terminó juntando más de un millón de dólares."
  },
  {
-  "f": 4,
-  "ini": 19.981,
-  "fin": 28.978,
+  "f": "F4",
+  "ini": 21.641,
+  "fin": 30.5,
   "texto": "La idea era simple, pero estaba en internet, y la gente la encontró. Tu negocio también puede estar en internet, para que te encuentren a vos y no a otro."
  },
  {
-  "f": 5,
-  "ini": 29.025,
-  "fin": 33.854,
+  "f": "F5",
+  "ini": 30.825,
+  "fin": 35.991,
   "texto": "Escribinos la palabra PIXEL y te mostramos cómo quedaría la página web de tu negocio."
  }
 ]

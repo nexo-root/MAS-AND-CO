@@ -1,26 +1,26 @@
 [
  {
-  "f": 1,
+  "f": "F1",
   "ini": 0.0,
-  "fin": 4.272,
+  "fin": 3.646,
   "texto": "Una dirección de internet se vendió en siete millones y medio de dólares."
  },
  {
-  "f": 2,
-  "ini": 4.389,
-  "fin": 17.728,
-  "texto": "Es business punto com. En mil novecientos noventa y nueve valía siete millones y medio, y en dos mil siete se vendió en trescientos cuarenta y cinco millones. Solo un nombre, una dirección donde la gente escribe y llega."
+  "f": "F2",
+  "ini": 3.889,
+  "fin": 22.895,
+  "texto": "Es business punto com. En mil novecientos noventa y nueve valía siete millones y medio, y en dos mil siete la empresa que funcionaba con ese nombre se vendió en trescientos cuarenta y cinco millones. Todo arrancó con una dirección fácil, donde la gente escribe y llega."
  },
  {
-  "f": 3,
-  "ini": 17.81,
-  "fin": 24.358,
+  "f": "F3",
+  "ini": 23.499,
+  "fin": 30.07,
   "texto": "Tu negocio también tiene una dirección en internet. Y si no la tiene, otro la está usando para atraer a tu cliente."
  },
  {
-  "f": 4,
-  "ini": 24.404,
-  "fin": 29.907,
+  "f": "F4",
+  "ini": 30.395,
+  "fin": 35.852,
   "texto": "Escribinos la palabra DOMINIO y te mostramos cómo quedaría la página web de tu negocio."
  }
 ]
