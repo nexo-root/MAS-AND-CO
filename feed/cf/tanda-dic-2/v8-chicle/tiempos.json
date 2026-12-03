@@ -1,0 +1,32 @@
+[
+ {
+  "f": "F1",
+  "ini": 0.0,
+  "fin": 4.911,
+  "texto": "El primer producto que pasó por un lector de código de barras fue un paquete de chicles."
+ },
+ {
+  "f": "F2",
+  "ini": 5.352,
+  "fin": 24.091,
+  "texto": "Fue el veintiséis de junio de mil novecientos setenta y cuatro, en un supermercado de Ohio. La cajera pasó un paquete de diez chicles por el lector, sonó el pitido y el precio apareció solo: sesenta y siete centavos. Uno de esos primeros lectores hoy está en un museo."
+ },
+ {
+  "f": "F3",
+  "ini": 25.043,
+  "fin": 29.803,
+  "texto": "Ese pitido cambió la forma de comprar: ya nadie marcaba los precios a mano."
+ },
+ {
+  "f": "F4",
+  "ini": 30.918,
+  "fin": 38.639,
+  "texto": "Hoy el cambio es otro: antes de entrar a un local, la gente lo busca en el celular. El que no aparece, ni entra en la cuenta."
+ },
+ {
+  "f": "F5",
+  "ini": 39.149,
+  "fin": 44.722,
+  "texto": "Escribinos la palabra CHICLE y te mostramos cómo quedaría la página web de tu negocio."
+ }
+]

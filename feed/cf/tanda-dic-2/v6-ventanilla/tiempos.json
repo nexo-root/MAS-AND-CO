@@ -1,0 +1,32 @@
+[
+ {
+  "f": "F1",
+  "ini": 0.0,
+  "fin": 5.979,
+  "texto": "Las ventanillas de los aviones son redondeadas por dos accidentes de mil novecientos cincuenta y cuatro."
+ },
+ {
+  "f": "F2",
+  "ini": 6.583,
+  "fin": 26.703,
+  "texto": "El Comet fue el primer avión de pasajeros a reacción. En cada vuelo la cabina se presurizaba y se despresurizaba, y la tensión se juntaba siempre en las esquinas de sus aberturas. Vuelo tras vuelo, el metal se cansó hasta que apareció una grieta, y dos aviones se partieron en el aire."
+ },
+ {
+  "f": "F3",
+  "ini": 27.818,
+  "fin": 32.764,
+  "texto": "Desde entonces, las aberturas de los aviones se diseñan con esquinas redondeadas."
+ },
+ {
+  "f": "F4",
+  "ini": 33.46,
+  "fin": 43.921,
+  "texto": "Un detalle que nadie mira lo decidía todo. En una página web pasa lo mismo: dónde está el botón y qué se ve primero decide si te escriben."
+ },
+ {
+  "f": "F5",
+  "ini": 44.617,
+  "fin": 49.877,
+  "texto": "Escribinos la palabra VENTANILLA y te mostramos cómo quedaría la página web de tu negocio."
+ }
+]

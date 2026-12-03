@@ -1,0 +1,32 @@
+[
+ {
+  "f": "F1",
+  "ini": 0.0,
+  "fin": 3.228,
+  "texto": "Cuando buscás algo en Google, Google no busca en internet."
+ },
+ {
+  "f": "F2",
+  "ini": 3.553,
+  "fin": 18.03,
+  "texto": "Busca en su propia copia. Unos programas llamados rastreadores recorren la web todo el tiempo, leen cada página y la guardan en un índice: cientos de miles de millones de páginas, ordenadas como el fichero de una biblioteca."
+ },
+ {
+  "f": "F3",
+  "ini": 18.471,
+  "fin": 23.951,
+  "texto": "Por eso la respuesta llega en menos de un segundo: ya estaba lista antes de que preguntaras."
+ },
+ {
+  "f": "F4",
+  "ini": 24.462,
+  "fin": 33.274,
+  "texto": "Y lo que no está en ese índice, para Google, no existe. Si tu negocio no tiene una página web, el rastreador no tiene nada que leer."
+ },
+ {
+  "f": "F5",
+  "ini": 33.878,
+  "fin": 39.334,
+  "texto": "Escribinos la palabra GOOGLE y te mostramos cómo quedaría la página web de tu negocio."
+ }
+]

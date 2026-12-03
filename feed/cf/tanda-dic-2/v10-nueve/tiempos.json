@@ -1,0 +1,32 @@
+[
+ {
+  "f": "F1",
+  "ini": 0.0,
+  "fin": 3.831,
+  "texto": "El mismo vestido vendió más a cuarenta y nueve dólares que a cuarenta y cuatro."
+ },
+ {
+  "f": "F2",
+  "ini": 4.528,
+  "fin": 22.849,
+  "texto": "Lo probaron en un catálogo de ropa: tres versiones, con el mismo vestido a cuarenta y cuatro, a cuarenta y nueve y a cincuenta y cuatro dólares. El de cuarenta y nueve vendió más que los otros dos. Los precios que terminan en nueve se sienten como una oferta, aunque sean más caros."
+ },
+ {
+  "f": "F3",
+  "ini": 23.29,
+  "fin": 27.017,
+  "texto": "El cerebro no hace cuentas: decide con una impresión."
+ },
+ {
+  "f": "F4",
+  "ini": 27.62,
+  "fin": 33.507,
+  "texto": "Cuando alguien busca tu negocio, también decide por la primera impresión: lo que aparece primero."
+ },
+ {
+  "f": "F5",
+  "ini": 34.018,
+  "fin": 38.778,
+  "texto": "Escribinos la palabra NUEVE y te mostramos cómo quedaría la página web de tu negocio."
+ }
+]

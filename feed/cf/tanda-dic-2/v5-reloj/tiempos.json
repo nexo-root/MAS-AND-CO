@@ -1,0 +1,32 @@
+[
+ {
+  "f": "F1",
+  "ini": 0.0,
+  "fin": 3.796,
+  "texto": "Casi todos los relojes de las publicidades marcan las diez y diez."
+ },
+ {
+  "f": "F2",
+  "ini": 4.4,
+  "fin": 23.719,
+  "texto": "No es casualidad. Así las agujas no tapan la marca, el reloj queda simétrico y las agujas dibujan algo parecido a una sonrisa. En dos mil diecisiete, un estudio comparó relojes con distintas horas: los de las diez y diez mejoraban el ánimo de la gente y las ganas de comprarlos."
+ },
+ {
+  "f": "F3",
+  "ini": 24.532,
+  "fin": 27.493,
+  "texto": "En publicidad, ni la hora está librada al azar."
+ },
+ {
+  "f": "F4",
+  "ini": 28.305,
+  "fin": 37.221,
+  "texto": "Lo primero que ve tu cliente cuando te busca también es una imagen. Puede estar pensada para que te elija, o puede ser una foto torcida."
+ },
+ {
+  "f": "F5",
+  "ini": 38.336,
+  "fin": 43.468,
+  "texto": "Escribinos la palabra RELOJ y te mostramos cómo quedaría la página web de tu negocio."
+ }
+]

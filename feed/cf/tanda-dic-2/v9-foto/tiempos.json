@@ -1,0 +1,32 @@
+[
+ {
+  "f": "F1",
+  "ini": 0.0,
+  "fin": 4.307,
+  "texto": "En muchas publicidades de cereales, la leche no es leche: es pegamento."
+ },
+ {
+  "f": "F2",
+  "ini": 4.632,
+  "fin": 18.762,
+  "texto": "La leche de verdad ablanda los copos en segundos. Por eso los estilistas de comida usan pegamento blanco, que no los moja. Y el helado de las fotos a veces es puré de papas, porque bajo las luces no se derrite."
+ },
+ {
+  "f": "F3",
+  "ini": 19.458,
+  "fin": 24.079,
+  "texto": "Todo ese trabajo tiene una sola razón: la comida primero se come con los ojos."
+ },
+ {
+  "f": "F4",
+  "ini": 24.195,
+  "fin": 32.345,
+  "texto": "Con tu negocio pasa lo mismo. Antes de probar, el cliente mira tus fotos. Si no encuentra ninguna, elige al que sí las muestra."
+ },
+ {
+  "f": "F5",
+  "ini": 32.786,
+  "fin": 37.848,
+  "texto": "Escribinos la palabra FOTO y te mostramos cómo quedaría la página web de tu negocio."
+ }
+]

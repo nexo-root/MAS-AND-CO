@@ -1,0 +1,32 @@
+[
+ {
+  "f": "F1",
+  "ini": 0.0,
+  "fin": 7.14,
+  "texto": "En Nueva York, de tres mil doscientos cincuenta botones para cruzar la calle, más de dos mil quinientos no hacían nada."
+ },
+ {
+  "f": "F2",
+  "ini": 7.651,
+  "fin": 23.778,
+  "texto": "Lo publicó The New York Times en dos mil cuatro. Los semáforos ya cambiaban solos, con horarios fijos, pero los botones quedaron. La gente seguía apretando, y esperaba más tranquila. Se los llama botones placebo."
+ },
+ {
+  "f": "F3",
+  "ini": 24.73,
+  "fin": 27.841,
+  "texto": "Apretar algo nos da la sensación de que estamos haciendo algo."
+ },
+ {
+  "f": "F4",
+  "ini": 28.654,
+  "fin": 35.307,
+  "texto": "En tu página web, el botón tiene que hacer algo de verdad: que con un toque el cliente te escriba."
+ },
+ {
+  "f": "F5",
+  "ini": 35.69,
+  "fin": 41.146,
+  "texto": "Escribinos la palabra BOTÓN y te mostramos cómo quedaría la página web de tu negocio."
+ }
+]

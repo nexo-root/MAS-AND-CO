@@ -1,0 +1,32 @@
+[
+ {
+  "f": "F1",
+  "ini": 0.0,
+  "fin": 4.098,
+  "texto": "Noventa y nueve celulares en un carrito engañaron a Google Maps."
+ },
+ {
+  "f": "F2",
+  "ini": 4.481,
+  "fin": 24.833,
+  "texto": "En dos mil veinte, el artista Simon Weckert caminó por calles vacías de Berlín arrastrando un carrito con noventa y nueve teléfonos usados, todos con Google Maps abierto. Para el mapa, eran noventa y nueve autos parados. Las calles se pintaron de rojo, como si hubiera un embotellamiento."
+ },
+ {
+  "f": "F3",
+  "ini": 25.53,
+  "fin": 29.338,
+  "texto": "Google no mira la calle: mira lo que le dicen los teléfonos."
+ },
+ {
+  "f": "F4",
+  "ini": 29.942,
+  "fin": 37.349,
+  "texto": "Con tu negocio pasa lo mismo. Google muestra lo que encuentra de vos en internet. Si no encuentra nada, no te muestra."
+ },
+ {
+  "f": "F5",
+  "ini": 37.732,
+  "fin": 43.606,
+  "texto": "Escribinos la palabra CARRITO y te mostramos cómo quedaría la página web de tu negocio."
+ }
+]

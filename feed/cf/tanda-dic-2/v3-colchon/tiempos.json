@@ -1,0 +1,32 @@
+[
+ {
+  "f": "F1",
+  "ini": 0.0,
+  "fin": 5.375,
+  "texto": "Tres colchones inflables en el piso de un departamento. Así empezó Airbnb."
+ },
+ {
+  "f": "F2",
+  "ini": 6.676,
+  "fin": 26.61,
+  "texto": "En dos mil siete, Brian Chesky y Joe Gebbia no llegaban a pagar el alquiler en San Francisco. Había un congreso de diseño y los hoteles estaban llenos. Inflaron tres colchones y armaron una página web sencilla: AirBed and Breakfast. Cada huésped pagó ochenta dólares la noche."
+ },
+ {
+  "f": "F3",
+  "ini": 27.307,
+  "fin": 30.0,
+  "texto": "No tenían un hotel. Tenían una página."
+ },
+ {
+  "f": "F4",
+  "ini": 30.604,
+  "fin": 38.266,
+  "texto": "Esa página hizo que desconocidos confiaran en ellos y les pagaran. A tu negocio le puede pasar lo mismo con gente que todavía no te conoce."
+ },
+ {
+  "f": "F5",
+  "ini": 38.963,
+  "fin": 44.675,
+  "texto": "Escribinos la palabra COLCHÓN y te mostramos cómo quedaría la página web de tu negocio."
+ }
+]

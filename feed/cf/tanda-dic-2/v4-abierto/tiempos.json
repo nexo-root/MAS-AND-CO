@@ -1,0 +1,32 @@
+[
+ {
+  "f": "F1",
+  "ini": 0.0,
+  "fin": 7.546,
+  "texto": "Para saber qué tan grave había sido un huracán, el jefe de emergencias de Estados Unidos miraba si un restaurante seguía abierto."
+ },
+ {
+  "f": "F2",
+  "ini": 7.988,
+  "fin": 23.139,
+  "texto": "Se llamaba Craig Fugate, y a su idea la llamó índice Waffle House. Si el local abría con el menú completo, el daño era leve. Con menú limitado, era serio. Si estaba cerrado, era un desastre."
+ },
+ {
+  "f": "F3",
+  "ini": 23.58,
+  "fin": 27.283,
+  "texto": "Un dato tan simple como si está abierto o no dice muchísimo."
+ },
+ {
+  "f": "F4",
+  "ini": 27.608,
+  "fin": 35.015,
+  "texto": "Tus clientes hacen lo mismo: te buscan para saber si estás abierto. Si no encuentran tu horario, piensan que cerraste."
+ },
+ {
+  "f": "F5",
+  "ini": 35.398,
+  "fin": 40.96,
+  "texto": "Escribinos la palabra ABIERTO y te mostramos cómo quedaría la página web de tu negocio."
+ }
+]
