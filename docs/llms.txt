@@ -4,7 +4,7 @@
 
 ## Datos clave
 
-- Precio: fijo y publicado, en pesos argentinos y en un solo pago: Página $190.000 · Página con herramienta $230.000 · Página con panel $499.000. Detalle en https://masandcoweb.com/precios/.
+- Precio: fijo y publicado, en pesos argentinos y en un solo pago: Página Plus $190.000 (para que te encuentren y te escriban) · Página Pro $230.000 (para que la consulta te llegue armada) · Página Premium $499.000 (para manejar turnos y reservas vos mismo). Detalle en https://masandcoweb.com/precios/.
 - Plazo: días, no semanas; se cuenta desde que se recibe el material del negocio.
 - Pago: un solo pago, al final, cuando se ve la página terminada en un enlace de prueba. Si no gusta, no se paga.
 - Mantenimiento opcional (dominio, alojamiento, respaldos, soporte): va aparte del plan, primer mes gratis.

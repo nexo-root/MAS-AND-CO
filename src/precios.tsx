@@ -21,7 +21,7 @@ const MERCADO = [
     que: "Landing page (una sola pantalla)",
     faro: "$80.000 a $150.000",
     dwc: "$250.000 a $1.200.000",
-    nos: `Plan Página, ${DESDE}`,
+    nos: `${PLANES[0].nombre}, ${DESDE}`,
   },
   {
     que: "Página institucional (varias secciones)",

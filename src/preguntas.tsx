@@ -2,7 +2,7 @@ import { Cabeza } from "./seo/Cabeza"
 import { rutaPorId } from "./seo/rutas"
 import { ldFaq, type Pregunta } from "./seo/ld"
 import { Actualizado } from "./guias"
-import { LISTA } from "./Planes"
+import { LISTA, PLANES } from "./Planes"
 
 const WA = "https://wa.me/5493764615587?text=Hola%2C%20tengo%20una%20consulta"
 
@@ -46,7 +46,7 @@ export const PREGUNTAS: Pregunta[] = [
   },
   {
     q: "¿Hacen tiendas online, turnos o reservas?",
-    a: "Sí. Los turnos, las reservas y los cotizadores los hacemos nosotros dentro de la página: son los planes con herramienta y con panel. Para una tienda online con carrito integramos una plataforma de terceros; esa suscripción queda a tu nombre y va aparte.",
+    a: `Sí. Los turnos, las reservas y los cotizadores los hacemos nosotros dentro de la página: vienen en la ${PLANES[1].nombre} y en la ${PLANES[2].nombre}. Para una tienda online con carrito integramos una plataforma de terceros; esa suscripción queda a tu nombre y va aparte.`,
   },
   {
     q: "¿Trabajan en todo el país?",

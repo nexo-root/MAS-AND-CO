@@ -641,12 +641,18 @@ html[data-tema="oscuro"] .cel i:last-of-type{box-shadow:0 0 70px 4px rgba(96,140
 .plan-panel,.plan-pagina{z-index:1}   /* el brillo del medio queda detras */
 .plan-herramienta{--t:#fff;--s:#e6ecf7;--g:#d3ddef;background:linear-gradient(170deg,#44669f,#2a4a82 62%,#24427a);border:2px solid #b9cae8;
   box-shadow:0 0 0 6px rgba(143,166,207,.22),0 0 64px 4px rgba(91,122,179,.6),0 36px 70px -30px rgba(31,58,104,.8)}
-.plan-cinta{position:absolute;z-index:1;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#1F3A68;padding:8px 20px;border-radius:999px;
+.plan-cinta{position:absolute;z-index:1;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#ffd34d;color:#0b1220;padding:8px 20px;border-radius:999px;
   font-variation-settings:'wdth' 125,'wght' 800;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 8px 22px -8px rgba(11,18,32,.55)}
 .plan-toque{display:flex;flex-direction:column;flex:1;padding:22px;color:inherit;text-decoration:none}
 .plan-herramienta .plan-toque{padding:36px 24px 28px}
-.plan h3{font-variation-settings:'wdth' 112,'wght' 650;font-size:.95rem;line-height:1.15;margin:0;color:var(--s)}
-.plan-herramienta h3{font-size:1.08rem}
+/* el nombre del plan va en una franja de color, de lado a lado (Felipe, 24/12: «que se resalte bien») */
+.plan{--f:#D9E3F2;--ft:#1F3A68}.plan-herramienta{--f:#fff}.plan-panel{--f:#0b1220;--ft:#fff}
+.plan h3{margin:-22px -22px 14px;padding:15px 22px 16px;border-radius:21px 21px 0 0;background:var(--f);color:var(--ft);
+  font-variation-settings:'wdth' 125,'wght' 900;font-size:min(2.1rem,11cqw);line-height:1;letter-spacing:-.03em}
+.plan h3 small{display:block;margin-bottom:2px;font-variation-settings:'wdth' 112,'wght' 650;font-size:.9rem;line-height:1.1;letter-spacing:0;opacity:.8}
+.plan-herramienta h3{margin:-36px -24px 16px;padding:31px 24px 17px;border-radius:20px 20px 0 0;font-size:min(3rem,12.6cqw)}
+.plan-sentido{margin:0;color:var(--s);font-size:.86rem;line-height:1.3}
+.plan-herramienta .plan-sentido{font-size:.95rem}
 .plan-precio{font-variation-settings:'wdth' 104,'wght' 900;font-size:min(15.5cqw,3.3rem);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:10px 0 0;color:var(--t);white-space:nowrap}
 .plan-herramienta .plan-precio{font-size:min(17.3cqw,5rem);margin-top:12px}
 .plan-oferta{align-self:flex-start;margin:14px 0 0;padding:8px 14px;border-radius:10px;background:#ffd34d;color:#1b2540;font-variation-settings:'wdth' 106,'wght' 780;font-size:min(.92rem,4.1cqw);line-height:1.2;white-space:nowrap}
@@ -769,8 +775,10 @@ html.intro .tira{animation:none}
   .plan{border-radius:13px;min-width:0}
   .plan-herramienta{box-shadow:0 0 0 3px rgba(143,166,207,.25),0 14px 30px -14px rgba(31,58,104,.8)}
   .plan-toque,.plan-herramienta .plan-toque{padding:16px 7px 8px}
-  .plan h3,.plan-herramienta h3{font-size:.74rem;line-height:1.2;min-height:2.4em;text-align:center}
-  .plan-precio,.plan-herramienta .plan-precio{font-size:17cqw;margin-top:4px;text-align:center}
+  .plan h3,.plan-herramienta h3{margin:-16px -7px 7px;padding:15px 4px 8px;border-radius:12px 12px 0 0;font-size:15.5cqw;text-align:center}
+  .plan h3 small,.plan-herramienta h3 small{margin-bottom:0;font-size:.7rem}
+  .plan-sentido,.plan-herramienta .plan-sentido{font-size:.7rem;line-height:1.2;text-align:center}
+  .plan-precio,.plan-herramienta .plan-precio{font-size:17cqw;margin-top:8px;text-align:center}
   .plan-gusto{display:none}
   .plan-oferta{align-self:stretch;white-space:normal;margin-top:6px;padding:4px 5px;font-size:.68rem;text-align:center;border-radius:7px}
   .plan ul{margin-top:8px;padding-top:6px}
@@ -788,4 +796,10 @@ html.intro .tira{animation:none}
   .pie-enlaces{gap:0 16px}
   .pie-enlaces a{min-height:30px;font-size:.85rem}
   .detalle table{font-size:.8rem}
+}
+/* telefonos muy angostos: una frase pasa a dos renglones y los precios siguen a la misma altura */
+@media (max-width:340px){
+  .plan-sentido,.plan-herramienta .plan-sentido{min-height:2.4em;text-wrap:balance}
+  .plan-precio,.plan-herramienta .plan-precio{margin-top:4px}
+  .plan-cinta{font-size:.5rem;padding:4px 7px}
 }

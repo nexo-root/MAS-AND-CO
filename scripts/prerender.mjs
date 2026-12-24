@@ -29,7 +29,8 @@ const ORIGEN = "https://masandcoweb.com"
 const rutas = JSON.parse(readFileSync(join(RAIZ, "src/seo/rutas.json"), "utf8"))
 /* Los precios se leen de src/Planes.tsx, el unico lugar donde se escriben. */
 const fuentePlanes = readFileSync(join(RAIZ, "src/Planes.tsx"), "utf8")
-const planes = [...fuentePlanes.matchAll(/nombre: "([^"]+)",\s+precio: (\d+)/g)].map((m) => `${m[1]} $${Number(m[2]).toLocaleString("es-AR")}`)
+const planes = [...fuentePlanes.matchAll(/nombre: "([^"]+)",\s+precio: (\d+),\s+para: "([^"]+?)\.?"/g)]
+  .map((m) => `${m[1]} $${Number(m[2]).toLocaleString("es-AR")} (${m[3].toLowerCase()})`)
 if (planes.length !== 3) throw new Error("prerender: no pude leer los tres planes de src/Planes.tsx")
 
 const MIME = {

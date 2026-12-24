@@ -2,7 +2,7 @@ import { Cabeza } from "./seo/Cabeza"
 import { ORIGEN, rutaPorId } from "./seo/rutas"
 import { ldFaq, ldServicio, type Pregunta } from "./seo/ld"
 import { Actualizado } from "./guias"
-import { Planes, LISTA } from "./Planes"
+import { Planes, PLANES, LISTA } from "./Planes"
 
 const BASE = import.meta.env.BASE_URL
 const WA = "https://wa.me/5493764615587?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio"
@@ -242,7 +242,7 @@ export const RUBROS: Record<string, Rubro> = {
       },
       {
         q: "¿Puedo tener turnos online?",
-        a: "Sí. El turno puede llegar por WhatsApp con un botón o, si querés agenda online, la hacemos nosotros dentro de tu página: es el plan con herramienta.",
+        a: `Sí. El turno puede llegar por WhatsApp con un botón o, si querés agenda online, la hacemos nosotros dentro de tu página: viene en la ${PLANES[1].nombre}.`,
       },
       {
         q: "¿Cuánto cuesta una página web para un profesional?",
@@ -315,7 +315,12 @@ export function Rubro({ id }: { id: keyof typeof RUBROS }) {
           </ul>
 
           <h2>Lo que sale</h2>
-          <Planes />
+        </div>
+
+        {/* afuera de .prosa: adentro, los estilos del texto pisaban los de las tarjetas */}
+        <Planes />
+
+        <div className="prosa">
           <p className="seccion-bajada">
             Te la armamos completa y la ves andando en un link de prueba. Si te gusta, la pagás
             en un solo pago y se publica con tu dominio. Si no te gusta, no pagás. <a href="/precios/">Ver qué incluye y qué va aparte.</a>

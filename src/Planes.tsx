@@ -6,11 +6,14 @@
    obliga (ley 24.240, art. 8): si cambia, se cambia aca y se vuelve a publicar
    el mismo dia. */
 
+/* Los nombres los eligio Felipe (24/12/2026): Pagina Plus, Pagina Pro y Pagina Premium.
+   Tambien se cambian solo aca: el resto de la web los lee de PLANES. */
 export type Plan = {
   id: string
   nombre: string
   precio: number
   para: string
+  sentido: string     // debajo del nombre, que hace: cinco palabras como mucho
   funciones: number   // cuantas de FUNCIONES incluye, desde la primera
   ejemplo: { texto: string; href: string }
 }
@@ -27,21 +30,21 @@ export const RESUMEN: { texto: string; desde: number }[] = [
 ]
 
 export const FUNCIONES = [
-  // Pagina (6)
+  // Plus (6)
   "Diseño propio para tu negocio",
   "Se ve bien en celular y computadora",
   "Tus fotos, horarios y ubicación",
   "Botón de WhatsApp y mapa",
   "Dominio a tu nombre",
   "Preparada para que Google la lea",
-  // Con herramienta (12)
+  // Pro (12)
   "Cotizador, turnos, catálogo o carta",
   "La consulta llega escrita a tu WhatsApp",
   "Formulario que te llega al correo",
   "Galería de fotos o antes y después",
   "Tu ficha de Google Maps armada",
   "Código QR para tu local",
-  // Con panel (16)
+  // Premium (16)
   "Panel para cambiar precios y turnos",
   "Reservas, grupos fijos y cuotas del mes",
   "10 flyers listos para publicar",
@@ -58,25 +61,28 @@ export const FUNCIONES = [
 export const PLANES: Plan[] = [
   {
     id: "pagina",
-    nombre: "Página",
+    nombre: "Página Plus",
     precio: 190000,
     para: "Para que te encuentren y te escriban.",
+    sentido: "Te ven y te escriben",
     funciones: 6,
     ejemplo: { texto: "creditofinan.com", href: "https://creditofinan.com/" },
   },
   {
     id: "herramienta",
-    nombre: "Página con herramienta",
+    nombre: "Página Pro",
     precio: 230000,
     para: "Para que la consulta te llegue armada.",
+    sentido: "Atiende por vos",
     funciones: 12,
     ejemplo: { texto: "m1talleres.com", href: "https://m1talleres.com/" },
   },
   {
     id: "panel",
-    nombre: "Página con panel",
+    nombre: "Página Premium",
     precio: 499000,
     para: "Para manejar turnos y reservas vos mismo.",
+    sentido: "La manejás vos",
     funciones: 16,
     ejemplo: { texto: "un panel de muestra", href: "/muestras/yoyobeach/#panel" },
   },
@@ -90,7 +96,9 @@ export const LISTA = PLANES.map((p) => pesos(p.precio)).join(", ").replace(/, ([
 
 const wa = (plan: string) =>
   "https://wa.me/5493764615587?text=" +
-  encodeURIComponent(`Hola, quiero el plan ${plan} para mi negocio`)
+  encodeURIComponent(`Hola, quiero la ${plan} para mi negocio`)
+
+const corto = (p: Plan) => p.nombre.replace("Página ", "")
 
 /* Cada plan entero es el boton: toca cualquier parte y abre WhatsApp con el
    plan ya escrito. El ejemplo va fuera del enlace para poder abrirlo aparte. */
@@ -102,7 +110,8 @@ export function Planes() {
         <article className={`plan plan-${p.id}`} key={p.id}>
           {nivel === 1 && <span className="plan-cinta">Recomendado</span>}
           <a className="plan-toque" href={wa(p.nombre)} target="_blank" rel="noopener">
-            <h3>{p.nombre}</h3>
+            <h3><small>Página</small> {corto(p)}</h3>
+            <p className="plan-sentido">{p.sentido}</p>
             <p className="plan-precio">{pesos(p.precio)}</p>
             {nivel === 1 && <p className="plan-oferta">Por {pesos(extra)} más, el doble de cosas</p>}
             <p className="plan-gusto">La pagás recién cuando te gusta</p>
@@ -125,7 +134,7 @@ export function PlanesDetalle() {
     <div className="detalle" id="incluye">
       <table>
         <thead>
-          <tr><th scope="col">Qué incluye</th>{PLANES.map((p) => <th scope="col" key={p.id}>{p.nombre.replace("Página con ", "Con ")}</th>)}</tr>
+          <tr><th scope="col">Qué incluye</th>{PLANES.map((p) => <th scope="col" key={p.id}>{corto(p)}</th>)}</tr>
         </thead>
         <tbody>
           {FUNCIONES.map((f, i) => (
