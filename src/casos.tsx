@@ -272,7 +272,7 @@ export function Caso({ id }: { id: string }) {
           <h2>Cómo se trabajó</h2>
           <p>
             El cliente nos escribió por WhatsApp, nos pasó las fotos y los datos por ahí mismo, y
-            la vio terminada en su celular antes de pagar la segunda mitad. El dominio quedó a su
+            la vio terminada en su celular antes de terminar de pagarla. El dominio quedó a su
             nombre.
           </p>
 
