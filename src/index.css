@@ -721,3 +721,71 @@ html.intro .tira{animation:none}
 #plano .cel > b{position:absolute;top:0;left:-7px;right:-7px;height:2px;margin-top:-1px;background:var(--azul)}
 /* las lineas del fondo aparecen cuando la intro termina */
 .curvas{animation:aparece 1.2s ease-out}
+
+/* ═══ CELULAR COMPACTO (24/12/2026) ═════════════════════════════
+   Felipe: en el celular «las cosas se ven gigantes y un solo panel ocupa todo el
+   ancho»; tamaño de celular, los precios uno al lado del otro y sin el botón fijo. */
+@media (max-width:700px){
+  html{font-size:13.5px}
+  body{font-size:14px;line-height:1.5;padding-bottom:0}
+  .fijo{display:none}
+  .eje{width:92vw}
+  section,.portada{padding-block:30px}
+  .portada{min-height:0;padding:66px 0 10px}
+  .titulo{font-size:1.85rem}
+  .titulo.enorme{font-size:2.1rem}
+  .gigante{font-size:12vw;height:calc(12vw * 1.05)}
+  .portada .bajada{font-size:1.08rem}
+  .portada .bajo-piso{margin-top:10px;gap:12px}
+  .portada .bajada br{display:none}
+  .portada-acciones{width:100%}
+  .portada .portada-boton{display:inline-flex;flex:1}
+  .portada-acciones .boton,.boton{min-height:40px;padding:10px 12px;font-size:.74rem;letter-spacing:.09em}
+  .portada-precios{flex:1}
+  .portada-acciones .portada-precios{min-height:40px}
+  .seccion-bajada{font-size:.95rem;margin-bottom:12px}
+
+  /* los tres telefonos, juntos */
+  .portada .vivas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0;padding:0;overflow:visible;--ancho:27.5vw}
+  .portada .viva{order:0;margin:0;min-width:0}
+  .portada .viva:nth-child(1),.portada .viva:nth-child(3){margin-top:14px}
+  .viva:nth-child(1){--giro:16deg}.viva:nth-child(2){--giro:0deg}.viva:nth-child(3){--giro:-16deg}
+  .viva-marco{padding-bottom:18px}
+  .viva-nombre{width:auto;margin-bottom:6px;font-size:.66rem;line-height:1.25;text-align:center}
+  .viva-nombre b{font-size:.76rem}
+  .cel::before,.cel::after{width:2px}.cel::before{left:-1px}.cel::after{right:-1px}
+  .cel i,.cel-frente{border-radius:15%/7.1%}
+  .cel i:last-of-type{box-shadow:0 14px 22px -6px rgba(4,10,48,.45)}
+  .cel-frente{padding:3px}
+  .cel-frente::before{top:6px}
+  .cel-frente::after{inset:1px}
+  .cel-pantalla{box-shadow:0 0 0 2px #030406}
+  .cel-estado{height:15px}
+  .cel-estado b{font-size:5px}
+  .cel-inicio{bottom:2px;height:2px}
+
+  /* los tres planes, uno al lado del otro */
+  .planes{grid-template-columns:1fr 1.1fr 1fr;gap:6px;max-width:none;margin-top:28px;align-items:stretch}
+  .plan{border-radius:13px;min-width:0}
+  .plan-herramienta{box-shadow:0 0 0 3px rgba(143,166,207,.25),0 14px 30px -14px rgba(31,58,104,.8)}
+  .plan-toque,.plan-herramienta .plan-toque{padding:16px 7px 8px}
+  .plan h3,.plan-herramienta h3{font-size:.74rem;line-height:1.2;min-height:2.4em;text-align:center}
+  .plan-precio,.plan-herramienta .plan-precio{font-size:17cqw;margin-top:4px;text-align:center}
+  .plan-gusto{display:none}
+  .plan-oferta{align-self:stretch;white-space:normal;margin-top:6px;padding:4px 5px;font-size:.68rem;text-align:center;border-radius:7px}
+  .plan ul{margin-top:8px;padding-top:6px}
+  .plan li,.plan-herramienta li{font-size:.72rem;line-height:1.25;padding:4px 0 4px 15px}
+  .plan li::before{width:11px;height:11px;margin-top:-5.5px;background-size:7px}
+  .plan li.no::before{background-size:7px}
+  .plan-ir,.plan-herramienta .plan-ir{margin-top:auto;padding:8px 2px;font-size:.7rem;border-radius:9px}
+  .plan ul{margin-bottom:10px}
+  .plan-cinta{font-size:.56rem;padding:4px 8px;letter-spacing:.08em}
+
+  .extra{flex-basis:60%;padding:14px}
+  .fila-muestras>.obra{flex-basis:68%}
+  .pasos li{padding:9px 0}
+  .acciones{margin-top:16px}
+  .pie-enlaces{gap:0 16px}
+  .pie-enlaces a{min-height:30px;font-size:.85rem}
+  .detalle table{font-size:.8rem}
+}

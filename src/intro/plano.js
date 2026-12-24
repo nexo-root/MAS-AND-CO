@@ -107,10 +107,11 @@
       hoja.style.animationDelay = css(cel).animationDelay
       const s = pone(hoja, 'svg', { width: w, height: h, fill: 'none', stroke: AZUL, 'stroke-width': 1.5 })
       traza(s, caja(.75, .75, w - 1.5, h - 1.5, w * .15), t, .8)
-      traza(s, caja(9, 9, w - 18, h - 18, (w - 18) * .13), t + .1, .75, { 'stroke-width': 1 })
-      const isla = w * .31; traza(s, caja((w - isla) / 2, angosto ? 17 : 19, isla, isla / 3.5, 99), t + .4, .35, { 'stroke-width': 1 })
-      const k = (w - 18) / 500, y0 = $('.cel-estado', cel).offsetHeight, b = BOCETOS[$('img', marco).getAttribute('src').match(/(\w+)-arriba/)?.[1]]
-      if (b) { const v = pone(s, 'svg', { x: 9, y: 9 + y0, width: w - 18, height: h - 26 - y0, 'stroke-width': 1.1, opacity: .8 }), cae = (y) => t + .3 + y / 1000 * .38
+      const m = parseFloat(css(frente).paddingLeft), tapa = parseFloat(css(frente, '::before').top)
+      traza(s, caja(m, m, w - 2 * m, h - 2 * m, (w - 2 * m) * .13), t + .1, .75, { 'stroke-width': 1 })
+      const isla = w * .31; traza(s, caja((w - isla) / 2, tapa, isla, isla / 3.5, 99), t + .4, .35, { 'stroke-width': 1 })
+      const k = (w - 2 * m) / 500, y0 = $('.cel-estado', cel).offsetHeight, b = BOCETOS[$('img', marco).getAttribute('src').match(/(\w+)-arriba/)?.[1]]
+      if (b) { const v = pone(s, 'svg', { x: m, y: m + y0, width: w - 2 * m, height: h - 2 * m - 8 - y0, 'stroke-width': 1.1, opacity: .8 }), cae = (y) => t + .3 + y / 1000 * .38
         for (const q of [...(b.f || []), ...(b.r || [])]) traza(v, caja(...q.map((z) => z * k)), cae(q[1]), .42)
         for (const [x, y, a, c] of b.f || []) { traza(v, `M${n1(x * k + 4)} ${n1(y * k + 4)}L${n1((x + a) * k - 4)} ${n1((y + c) * k - 4)}`, cae(y) + .12, .4, { opacity: .45 }); traza(v, `M${n1((x + a) * k - 4)} ${n1(y * k + 4)}L${n1(x * k + 4)} ${n1((y + c) * k - 4)}`, cae(y) + .18, .4, { opacity: .45 }) }
         for (const [x, y, a] of b.t) traza(v, `M${n1(x * k)} ${n1(y * k)}h${n1(a * k)}`, cae(y), .3) }
