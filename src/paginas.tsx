@@ -115,8 +115,9 @@ export function Terminos() {
 
           <h2>4. Presupuestos y pagos</h2>
           <p>
-            Los precios se expresan en pesos argentinos y los presupuestos
-            tienen una validez de 7 días. Los trabajos se abonan en un solo pago
+            Los precios publicados en este sitio se expresan en pesos argentinos y
+            rigen mientras estén publicados. Los presupuestos por trabajos fuera de
+            los planes tienen una validez de 7 días. Los trabajos se abonan en un solo pago
             contra entrega, una vez que el cliente vio el trabajo terminado
             en un enlace de prueba. El mantenimiento es un abono mensual que cubre
             dominio, alojamiento, respaldos y soporte; si se interrumpe, el
@@ -278,7 +279,7 @@ export function Contacto() {
           <h2>Qué pasa cuando nos escribís</h2>
           <ol>
             <li>Te preguntamos de qué es tu negocio y qué necesitás que haga la página.</li>
-            <li>Te mostramos ejemplos de tu rubro y te pasamos el presupuesto por escrito, en el día.</li>
+            <li>Te mostramos ejemplos de tu rubro y elegís uno de los tres planes, con el precio que está publicado.</li>
             <li>Si te sirve, la armamos completa y la ves andando en un link de prueba. La pagás en un solo pago cuando la ves terminada, y si no te gusta, no la pagás.</li>
           </ol>
 
@@ -286,8 +287,8 @@ export function Contacto() {
           <p>
             Fotos de tu negocio o de lo que vendés, la información que querés que aparezca
             (precios, horarios, ubicación y cómo te contactan) y el logo, si tenés. Si no tenés
-            fotos buenas, te decimos cómo sacarlas con el celular. Con eso armamos el presupuesto
-            y, si arrancamos, la página.
+            fotos buenas, te decimos cómo sacarlas con el celular. Con eso armamos
+            la página.
           </p>
 
           <div className="acciones">

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react"
+import { flushSync } from "react-dom"
+import { Planes } from "./Planes"
 import Curvas from "./Curvas"
 import VariableFontCursorProximity from "./components/originkit/dynamic-weight"
 import { cargarPagina, paginaLista, recargarUnaVez } from "./paginas-diferidas"
@@ -75,7 +77,7 @@ function usarRuta(): string {
 
 /* La palanca de tema, de Uiverse (Uncannypotato69), tal cual su marcado.
    Al cambiarla, toda la pagina cruza de papel a tinta con una transicion
-   de color; la eleccion queda guardada. */
+   de color. */
 function Palanca({ oscuro, alternar }: { oscuro: boolean; alternar: () => void }) {
   return (
     <span className="palanca">
@@ -135,95 +137,128 @@ function Obra({ id, url, titulo, rubro, bajada }: {
 /* Los disenos de muestra son trabajo propio, no encargos: van sin enlace y
    rotulados como lo que son. Mezclarlos con los clientes reales seria vender
    como antecedente algo que nadie pago, y es la linea que no se cruza. */
-function Diseno({ id, titulo, rubro, bajada, enlace }: {
-  id: string; titulo: string; rubro: string; bajada: string; enlace: string
-}) {
+const VIVAS = [
+  { id: "finan", fondo: "#f1f0ea", tinta: "#0b0f19", nombre: "Crédito Finan", rubro: "Consultora de crédito", url: "https://creditofinan.com/" },
+  { id: "m1", fondo: "#130c0c", tinta: "#fff", nombre: "M1 Pintura", rubro: "Taller de chapa y pintura", url: "https://m1talleres.com/" },
+  { id: "yoyo", fondo: "#ebe2ca", tinta: "#0b0f19", nombre: "Yoyo Beach", rubro: "Cancha con turnos", url: "https://yoyobeachvoley.com/" },
+]
+
+/* La pantalla del celular. Al entrar baja solo la parte de arriba, que es lo que se
+   ve; el resto se suma debajo con la pagina ya cargada, y recien ahi se recorre. No se
+   reemplaza una foto por otra: Google contaba ese cambio como fin de la carga (5,5 s). */
+function Captura({ id, nombre }: { id: string; nombre: string }) {
+  const [entera, setEntera] = useState(false)
+  useEffect(() => {
+    if ((window as unknown as { __PRERENDER__?: boolean }).__PRERENDER__) return
+    let t = 0, vivo = true
+    const pedir = () => {
+      t = window.setTimeout(() => {
+        const foto = new Image()
+        foto.src = `${BASE}fotos/vivas/${id}-resto.webp`
+        foto.decode().then(() => { if (vivo) setEntera(true) }, () => {})
+      }, 1800)
+    }
+    if (document.readyState === "complete") pedir()
+    else addEventListener("load", pedir, { once: true })
+    return () => { vivo = false; clearTimeout(t); removeEventListener("load", pedir) }
+  }, [id])
   return (
-    <div className="obra obra-muestra">
-      <div className="lienzo">
-        <img className="ancha" src={`${BASE}fotos/${id}.webp`} srcSet={`${BASE}fotos/${id}-1000.webp 1000w, ${BASE}fotos/${id}.webp 1960w`} sizes="(max-width:760px) 330px, 1240px" width={1960} height={1274}
-             loading="lazy" decoding="async" alt={`Diseno de muestra ${titulo} en computadora`} />
-      </div>
-      <div className="ficha">
-        <h3><a href={enlace}>{titulo}</a></h3>
-        <small>{rubro}</small>
-        <span className="muestra">Diseño de muestra</span>
-      </div>
-      <p className="obra-bajada">{bajada}</p>
-    </div>
+    <span className={entera ? "tira entera" : "tira"}>
+      <img src={`${BASE}fotos/vivas/${id}-arriba.webp`} width={480} height={1080} decoding="async" alt={`Página web de ${nombre}`} />
+      {entera && <img src={`${BASE}fotos/vivas/${id}-resto.webp`} width={660} height={1629} decoding="async" alt="" />}
+    </span>
   )
 }
 
 function Inicio() {
-  // celu: el texto de «Páginas web para negocios» se pliega; queda entero en el HTML para Google
-  const [abierto, setAbierto] = useState(false)
   return (
     <>
       <Cabeza ruta={rutaPorId("inicio")} />
       <section className="portada">
         <div className="eje">
-          {/* El logotipo es decoracion, no el titulo de la pagina. Cuando era el
-              H1, lo mas importante que leia Google en el inicio era la marca
-              repetida (ya esta en el <title>, en el schema y en la barra) en
-              lugar de lo que vendemos. El H1 real es la bajada. */}
+          {/* El logotipo es decoracion, no el titulo de la pagina: el H1 real es
+              la bajada, que dice lo que vendemos. */}
           <div className="gigante" aria-hidden="true">
             <VariableFontCursorProximity
               label="MAS & CO"
-              fromWeight={200}
-              toWeight={850}
+              fromWeight={480}
+              toWeight={900}
               strength={42}
-              fontSize="clamp(3.4rem, 12.2vw, 12rem)"
-              color="var(--tinta)"
+              fontSize="clamp(2.6rem, 13.2vw, 12rem)"
+              color="currentColor"
               transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
               style={{ overflow: "visible" }}
             />
           </div>
           <div className="piso" />
           <div className="bajo-piso">
-            <p className="lugar">Para negocios de toda Argentina</p>
             <h1 className="bajada">Páginas web para negocios <em>que trabajan por vos.</em></h1>
+            <div className="portada-acciones">
+              <a className="boton portada-boton" href={WA} target="_blank" rel="noopener">Escribinos</a>
+              <a className="boton portada-precios" href="#precio"
+                 onClick={(e) => { e.preventDefault(); lenis.scrollTo("#precio", { duration: 1, force: true, offset: innerWidth < 861 ? -34 : 0 }) }}>Ver precios</a>
+            </div>
           </div>
-          <div className="acciones">
-            <a className="boton lleno" href={WA} target="_blank" rel="noopener">Escribinos</a>
+          {/* Paginas de clientes, reales y recorriendose solas: lo que vendemos, a la
+              vista al entrar. Cada una entera es el enlace a su sitio. */}
+          <div className="vivas"
+               onPointerMove={(e) => {
+                 const r = e.currentTarget.getBoundingClientRect()
+                 e.currentTarget.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
+               }}
+               onPointerLeave={(e) => e.currentTarget.style.setProperty("--mx", "0")}>
+            {VIVAS.map((v) => (
+              <a key={v.id} className="viva" href={v.url} target="_blank" rel="noopener">
+                <span className="viva-nombre"><b>{v.nombre}</b>{v.rubro}</span>
+                <span className="viva-marco">
+                  <span className="cel">
+                    {/* el canto del telefono: laminas una detras de otra */}
+                    {Array.from({ length: 5 }, (_, i) => <i key={i} style={{ transform: `translateZ(${-3.6 * (i + 1)}px)` }} />)}
+                    <span className="cel-frente">
+                      <span className="cel-pantalla" style={{ background: v.fondo, color: v.tinta }}>
+                        {/* barra de estado, como la del telefono */}
+                        <span className="cel-estado" aria-hidden="true">
+                          <b>9:41</b>
+                          <svg viewBox="0 0 52 12" fill="currentColor">
+                            <path d="M0 8h3v4H0zM5 6h3v6H5zM10 3h3v9h-3zM15 0h3v12h-3z" />
+                            <path d="M29 3c2.6 0 5 1 6.7 2.7L34.3 7a7.500 7.500 0 0 0-10.600 0l-1.400-1.300A9.500 9.500 0 0 1 29 3zm0 4c1.5 0 2.8.6 3.8 1.5L29 12l-3.800-3.500C26.200 7.600 27.500 7 29 7z" />
+                            <rect x="38.500" y="1.500" width="11" height="9" rx="2" fill="none" stroke="currentColor" opacity=".5" />
+                            <rect x="40" y="3" width="8" height="6" rx="1" /><path d="M51 4.500v3c1-.3 1-2.700 0-3z" />
+                          </svg>
+                        </span>
+                        <span className="cel-vista">
+                        <Captura id={v.id} nombre={v.nombre} />
+                      </span>
+                      <span className="cel-inicio" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Lo que hacemos, dicho con las palabras con las que la gente lo busca.
-          La portada tiene 40 palabras; Google necesita texto para saber de que
-          va la pagina, y el visitante que baja necesita saber que estamos
-          vendiendo antes de ver las capturas. */}
-      <section id="que-hacemos" className={abierto ? "abierto" : undefined}>
+      {/* Los precios, apenas termina la portada: grandes y a la vista (Felipe, 22/12/2026).
+          Reemplaza a la seccion de texto «Paginas web para negocios»; sus enlaces quedan aca. */}
+      <section id="precio">
         <div className="eje">
-          <h2 className="titulo">Páginas web para negocios.</h2>
-          <div className="prosa dos">
-            <div>
-              <p>
-                Hacemos la página web de tu negocio o tu comercio: la que aparece cuando alguien te busca en
-                Google y adonde mandás a la gente desde Instagram para que vea precios, horarios
-                y ubicación, y te escriba por WhatsApp sin que tengas que explicar todo cada vez.
-              </p>
-              <button type="button" className="leer-mas" onClick={() => setAbierto(true)}>Leer más</button>
-              <p className="solo-abierto">
-                Diseño web propio para cada negocio, no una plantilla con tu logo encima. Lista en
-                días desde que recibimos tus fotos y tu información. El presupuesto, en el día.
-              </p>
-            </div>
-            <div>
-              <p className="solo-abierto">
-                Trabajamos para todo el país, por WhatsApp. Nos contás qué necesitás, lo armamos,
-                lo ves terminado en tu celular, y recién ahí lo pagás. Del otro lado
-                contesta una persona, no un formulario.
-              </p>
-              <p className="enlaces">
-                <a href="/precios/">Cuánto cuesta una página web</a>
-                <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
-                <a href="/como-elegir-quien-hace-tu-pagina-web/">Cómo elegir quién te la hace</a>
-                <a href="/casos/">Ejemplos por rubro</a>
-                <a href="/quienes-somos/">Quiénes somos</a>
-              </p>
-            </div>
-          </div>
+          <h2 className="titulo">Cuánto cuesta una página web.</h2>
+          <p className="seccion-bajada">
+            Precio fijo y a la vista. Armamos la página de tu negocio, la ves andando y la pagás en un
+            solo pago, recién cuando te gusta.
+          </p>
+          <Planes />
+          <p className="seccion-bajada">El mantenimiento va aparte y el primer mes no se cobra.</p>
+          <p className="enlaces">
+            <a href="/precios/#incluye">Todo lo que incluye cada plan</a>
+            <a href="/precios/">Qué cotiza el mercado</a>
+            <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
+            <a href="/como-elegir-quien-hace-tu-pagina-web/">Cómo elegir quién te la hace</a>
+            <a href="/casos/">Ejemplos por rubro</a>
+            <a href="/quienes-somos/">Quiénes somos</a>
+          </p>
         </div>
       </section>
 
@@ -274,21 +309,6 @@ function Inicio() {
         </div>
       </section>
 
-      <section id="disenos">
-        <div className="eje">
-          <h2 className="titulo">Diseños de muestra, por rubro.</h2>
-          <p className="seccion-bajada">
-            Estos no son encargos: los hicimos nosotros para mostrar cómo
-            resolvemos un rubro cuando arrancamos de cero.
-          </p>
-          <div className="fila-muestras">
-          <Diseno id="brasa" titulo="Brasa" rubro="Parrilla" enlace="/pagina-web-para-restaurantes/"
-                  bajada="Carta, horarios y una mesa que se reserva por mensaje." />
-          <Diseno id="terra" titulo="Terra Propiedades" rubro="Inmobiliaria" enlace="/pagina-web-para-inmobiliarias/"
-                  bajada="Buscador de propiedades y visitas que se coordinan por WhatsApp." />
-          </div>
-        </div>
-      </section>
 
       {/* Así trabajamos (7/11/2026): los mismos pasos del video del proceso, en filas grandes para leer de un vistazo. */}
       <section id="como">
@@ -296,29 +316,10 @@ function Inicio() {
           <h2 className="titulo">Así trabajamos.</h2>
           <ol className="pasos">
             <li><span>01</span><div><b>Diseños para elegir</b><p>Armamos diseños para tu negocio y elegís el que más te gusta.</p></div></li>
-            <li><span>02</span><div><b>Presupuesto en el día</b><p>Te pasamos el precio por WhatsApp antes de arrancar, y no cambia después.</p></div></li>
+            <li><span>02</span><div><b>Precio fijo, a la vista</b><p>Elegís tu plan antes de arrancar, y el precio no cambia después.</p></div></li>
             <li><span>03</span><div><b>Lista en días</b><p>La ves andando en tu celular, en un link de prueba, con tus fotos y tus datos.</p></div></li>
             <li><span>04</span><div><b>Un solo pago, al final</b><p>Si te gusta, la pagás y se publica con tu dominio. Las consultas te llegan a tu correo y a tu WhatsApp.</p></div></li>
           </ol>
-        </div>
-      </section>
-
-      {/* El precio va acá y no en la portada: leido despues de cuatro trabajos
-          es lo que sale hacer eso, y leido antes es un numero suelto que el
-          visitante compara contra seguir con el Instagram, que es gratis. */}
-      <section id="precio">
-        <div className="eje">
-          <h2 className="titulo">Lo que sale una página web.</h2>
-          <div className="placa">
-            <div><b>Por presupuesto</b><span>Te lo pasamos en el día</span></div>
-            <div><b>Un solo pago</b><span>Al final, cuando la ves</span></div>
-            <div><b>En días</b><span>De principio a fin</span></div>
-          </div>
-          <p className="seccion-bajada">
-            Te la armamos completa y la ves andando en un link de prueba. Si te gusta, la
-            pagás en un solo pago y se publica con tu dominio. Si no te gusta, no pagás.{" "}
-            <a href="/precios/">Ver qué incluye y qué cotiza el mercado.</a>
-          </p>
         </div>
       </section>
     </>
@@ -347,17 +348,40 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
     lenis.scrollTo(0, { immediate: true, force: true })
+    /* un enlace con ancla (/precios/#incluye) baja hasta ahi cuando la pagina ya entro */
+    const ancla = /^#[a-z-]+$/.test(location.hash) ? document.querySelector<HTMLElement>(location.hash) : null
+    if (!ancla) return
+    const t = setTimeout(() => lenis.scrollTo(ancla, { duration: 1, force: true, offset: -20 }), 500)
+    return () => clearTimeout(t)
   }, [ruta])
 
-  const [oscuro, setOscuro] = useState(() => {
-    try { return localStorage.getItem("tema") === "oscuro" } catch { return false }
-  })
+  // 24/12/2026 (Felipe): siempre abre de dia; la noche no se recuerda
+  const [oscuro, setOscuro] = useState(false)
   useEffect(() => {
     document.documentElement.dataset.tema = oscuro ? "oscuro" : "claro"
-    try { localStorage.setItem("tema", oscuro ? "oscuro" : "claro") } catch { /* privado */ }
   }, [oscuro])
 
-  /* la barra gana fondo apenas se scrollea: mira un centinela de 1px */
+  /* De dia a noche: la pagina nueva se abre en un circulo desde el interruptor.
+     El navegador anima una foto de la pantalla, asi que no cuesta nada; el que no
+     lo soporta cambia directo. */
+  const cambiarTema = () => {
+    const raiz = document.documentElement
+    const poner = () => {
+      raiz.dataset.tema = oscuro ? "claro" : "oscuro"
+      flushSync(() => setOscuro(!oscuro))
+    }
+    const r = document.querySelector(".palanca")?.getBoundingClientRect()
+    if (!document.startViewTransition || !r) return poner()
+    const x = r.x + r.width / 2, y = r.y + r.height / 2
+    raiz.style.setProperty("--tx", `${x}px`)
+    raiz.style.setProperty("--ty", `${y}px`)
+    raiz.style.setProperty("--tr", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`)
+    raiz.classList.add("cambiando")
+    document.startViewTransition(poner).finished.finally(() => raiz.classList.remove("cambiando"))
+  }
+
+  /* la barra gana fondo apenas se scrollea (centinela de 1px), y mientras esta
+     sobre la portada azul va en blanco sobre azul */
   useEffect(() => {
     const cab = document.querySelector("header")
     const c = document.getElementById("centinela")
@@ -367,16 +391,24 @@ export default function App() {
       { threshold: 0 }
     )
     ob.observe(c)
-    return () => ob.disconnect()
-  }, [])
+    // solo cuando la portada cruza la altura de la barra, no en cada scroll
+    const portada = document.querySelector(".portada")
+    const sobre = new IntersectionObserver(
+      (e) => cab.classList.toggle("sobre-azul", e[e.length - 1].isIntersecting),
+      { rootMargin: "-60px 0px -90% 0px" }
+    )
+    const ahorro = new IntersectionObserver(([e]) => portada?.classList.toggle("quieta", !e.isIntersecting))
+    if (portada) { sobre.observe(portada); ahorro.observe(portada) }
+    else cab.classList.remove("sobre-azul")
+    return () => { ob.disconnect(); sobre.disconnect(); ahorro.disconnect() }
+  }, [ruta])
 
   return (
     <>
-      <Curvas />
       <div id="centinela" style={{ position: "absolute", top: 0, height: 1, width: 1 }} />
       <div className="progreso" aria-hidden="true" />
 
-      <header>
+      <header className={ruta === "inicio" ? "sobre-azul" : undefined}>
         <div className="eje barra">
           <a className="marca" href="/">MAS &amp; CO</a>
           <nav className="menu">
@@ -385,11 +417,12 @@ export default function App() {
             <a href="/quienes-somos/">Quiénes somos</a>
             <a href="/preguntas-frecuentes/">Preguntas</a>
           </nav>
-          <Palanca oscuro={oscuro} alternar={() => setOscuro(!oscuro)} />
+          <Palanca oscuro={oscuro} alternar={cambiarTema} />
         </div>
       </header>
 
       <main>
+        <Curvas />
         {ruta === "inicio" ? <Inicio /> : Pagina && <Pagina />}
 
         <section className="tinta" id="contacto">

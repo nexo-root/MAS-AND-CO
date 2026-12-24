@@ -2,6 +2,7 @@ import { Cabeza } from "./seo/Cabeza"
 import { ORIGEN, rutaPorId } from "./seo/rutas"
 import { ldFaq, ldServicio, type Pregunta } from "./seo/ld"
 import { Actualizado } from "./guias"
+import { Planes, LISTA } from "./Planes"
 
 const BASE = import.meta.env.BASE_URL
 const WA = "https://wa.me/5493764615587?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio"
@@ -32,7 +33,7 @@ export const RUBROS: Record<string, Rubro> = {
     rutaId: "restaurantes",
     h1: "Página web para tu restaurante o parrilla.",
     respuesta:
-      "Una página para un restaurante tiene que hacer tres cosas: mostrar la carta con precios, decir dónde estás y cuándo abrís, y dejar que reserven por WhatsApp sin llamar. Eso, con tus fotos y tu nombre, estés donde estés en Argentina, con presupuesto en el día y lista en días.",
+      "Una página para un restaurante tiene que hacer tres cosas: mostrar la carta con precios, decir dónde estás y cuándo abrís, y dejar que reserven por WhatsApp sin llamar. Eso, con tus fotos y tu nombre, estés donde estés en Argentina, con precio fijo y lista en días.",
     dolores: [
       {
         titulo: "Te buscan y aparece otro",
@@ -75,7 +76,7 @@ export const RUBROS: Record<string, Rubro> = {
       },
       {
         q: "¿Cuánto cuesta una página web para un restaurante?",
-        a: "Se cotiza por presupuesto según lo que necesite tu restaurante, y te lo pasamos por WhatsApp en el día. Lista en días: la ves andando en tu celular y la pagás en un solo pago, recién cuando la ves terminada.",
+        a: `El precio es fijo y está publicado: ${LISTA}, según el plan. Lista en días: la ves andando en tu celular y la pagás en un solo pago, recién cuando la ves terminada.`,
       },
     ],
   },
@@ -84,7 +85,7 @@ export const RUBROS: Record<string, Rubro> = {
     rutaId: "inmobiliarias",
     h1: "Página web para inmobiliarias.",
     respuesta:
-      "Una inmobiliaria necesita que cada propiedad tenga su propia ficha, que se pueda filtrar por operación, tipo y zona, y que la visita se coordine por WhatsApp desde la misma página. Eso, con tu cartera y tu marca, para inmobiliarias de toda Argentina, con presupuesto en el día y lista en días.",
+      "Una inmobiliaria necesita que cada propiedad tenga su propia ficha, que se pueda filtrar por operación, tipo y zona, y que la visita se coordine por WhatsApp desde la misma página. Eso, con tu cartera y tu marca, para inmobiliarias de toda Argentina, con precio fijo y lista en días.",
     dolores: [
       {
         titulo: "Tu cartera vive en los portales",
@@ -127,7 +128,7 @@ export const RUBROS: Record<string, Rubro> = {
       },
       {
         q: "¿Cuánto cuesta una página web para una inmobiliaria?",
-        a: "Se cotiza por presupuesto según el tamaño de la cartera y si necesitás integración con un sistema propio. Te lo pasamos por WhatsApp en el día; lista en días.",
+        a: `El precio es fijo y está publicado: ${LISTA}, según el plan. Lista en días: la ves andando en tu celular y la pagás en un solo pago, recién cuando la ves terminada.`,
       },
     ],
   },
@@ -188,7 +189,7 @@ export const RUBROS: Record<string, Rubro> = {
       },
       {
         q: "¿Cuánto cuesta una página web para un alojamiento?",
-        a: "Se cotiza por presupuesto según lo que necesite tu alojamiento, y te lo pasamos por WhatsApp en el día. Lista en días: la ves andando en tu celular y la pagás en un solo pago, recién cuando la ves terminada.",
+        a: `El precio es fijo y está publicado: ${LISTA}, según el plan. Lista en días: la ves andando en tu celular y la pagás en un solo pago, recién cuando la ves terminada.`,
       },
     ],
   },
@@ -201,7 +202,7 @@ export const RUBROS: Record<string, Rubro> = {
     rutaId: "profesionales",
     h1: "Página web para profesionales independientes.",
     respuesta:
-      "Un profesional independiente necesita que, cuando lo buscan por su nombre o su especialidad, aparezca una página que diga qué hace, para quién, dónde atiende y cómo pedir turno por WhatsApp. Abogados, contadores, psicólogos, nutricionistas, arquitectos: una página propia, estés donde estés en Argentina, con presupuesto en el día y lista en días.",
+      "Un profesional independiente necesita que, cuando lo buscan por su nombre o su especialidad, aparezca una página que diga qué hace, para quién, dónde atiende y cómo pedir turno por WhatsApp. Abogados, contadores, psicólogos, nutricionistas, arquitectos: una página propia, estés donde estés en Argentina, con precio fijo y lista en días.",
     dolores: [
       {
         titulo: "Te recomiendan y no te encuentran",
@@ -241,11 +242,11 @@ export const RUBROS: Record<string, Rubro> = {
       },
       {
         q: "¿Puedo tener turnos online?",
-        a: "Sí. El turno puede llegar por WhatsApp con un botón o, si querés agenda online, integramos una plataforma de turnos y la suscripción queda a tu nombre.",
+        a: "Sí. El turno puede llegar por WhatsApp con un botón o, si querés agenda online, la hacemos nosotros dentro de tu página: es el plan con herramienta.",
       },
       {
         q: "¿Cuánto cuesta una página web para un profesional?",
-        a: "Se cotiza por presupuesto según lo que necesites, y te lo pasamos por WhatsApp en el día. Lista en días: la ves andando en tu celular y la pagás en un solo pago, recién cuando la ves terminada.",
+        a: `El precio es fijo y está publicado: ${LISTA}, según el plan. Lista en días: la ves andando en tu celular y la pagás en un solo pago, recién cuando la ves terminada.`,
       },
     ],
   },
@@ -314,11 +315,7 @@ export function Rubro({ id }: { id: keyof typeof RUBROS }) {
           </ul>
 
           <h2>Lo que sale</h2>
-          <div className="placa">
-            <div><b>Por presupuesto</b><span>Te lo pasamos en el día</span></div>
-            <div><b>Un solo pago</b><span>Al final, cuando la ves</span></div>
-            <div><b>En días</b><span>De principio a fin</span></div>
-          </div>
+          <Planes />
           <p className="seccion-bajada">
             Te la armamos completa y la ves andando en un link de prueba. Si te gusta, la pagás
             en un solo pago y se publica con tu dominio. Si no te gusta, no pagás. <a href="/precios/">Ver qué incluye y qué va aparte.</a>

@@ -32,6 +32,8 @@
   --gris:#7C879B;
   --linea:rgba(11,18,32,.16);
   --linea-clara:rgba(237,237,231,.2);
+  --portada:#1F3A68;          /* de noche baja a casi negro */
+  --azul:#1F3A68;             /* el color de la marca: portada, cierre y botones */
   --vivo:#177A50;             /* el unico color: estados vivos */
   --salida:cubic-bezier(.16,1,.3,1);
 }
@@ -87,7 +89,7 @@ header.pegada{background:color-mix(in srgb,var(--papel) 92%,transparent);
   padding-top:110px;padding-bottom:48px}
 .gigante{display:flex;justify-content:space-between;align-items:baseline;
   font-variation-settings:'wdth' 125,'wght' 200;
-  font-size:clamp(3.4rem,12.6vw,12.5rem);line-height:1;letter-spacing:0;
+  font-size:clamp(2.6rem,13.2vw,12rem);line-height:1;letter-spacing:0;
   white-space:pre;
   /* Limite de maquetado: el peso de las letras cambia en cada cuadro (onda en
      celular, proximidad del mouse en compu) y sin esto el navegador rehacia
@@ -96,7 +98,7 @@ header.pegada{background:color-mix(in srgb,var(--papel) 92%,transparent);
      del componente (clamp 12,2vw) por su interlineado 1,05, medida igual en
      7 anchos de 360 a 1920 px. Sin "paint": las letras pesadas pueden salirse
      del renglon y no se recortan. */
-  contain:size layout;height:calc(clamp(3.4rem,12.2vw,12rem) * 1.05)}
+  contain:size layout;height:calc(clamp(2.6rem,13.2vw,12rem) * 1.05)}
 .tapa{display:inline-block;overflow:hidden}
 .letra{display:inline-block;transform:translateY(112%);
   transition:transform .9s var(--salida)}
@@ -193,23 +195,13 @@ header.pegada{background:color-mix(in srgb,var(--papel) 92%,transparent);
   .placa div:last-child{border-bottom:0}
 }
 
-/* ── la entrada del hero, en CSS puro: no puede pelear con GSAP ── */
-@keyframes entrada-hero{
-  from{opacity:0;transform:translateY(44px)}
-  to{opacity:1;transform:none}
-}
-.portada .eje > *{animation:entrada-hero 1.05s cubic-bezier(.16,1,.3,1) backwards}
-.portada .eje > :nth-child(2){animation-delay:.12s}
-.portada .eje > :nth-child(3){animation-delay:.24s}
-.portada .eje > :nth-child(4){animation-delay:.36s}
-.portada .eje > :nth-child(5){animation-delay:.48s}
-
 @media (prefers-reduced-motion:reduce){
   .letra{transition:none}
 }
 
 /* ── tema oscuro: los mismos tokens, dados vuelta ───────────── */
 html[data-tema="oscuro"]{
+  --portada:#060B16;
   --papel:#0B1220; --papel-2:#101B2E;
   --tinta:#EDEDE7; --tinta-2:#C9CED8;
   --linea:rgba(237,237,231,.18); --linea-clara:rgba(11,18,32,.2);
@@ -341,9 +333,9 @@ html[data-tema="oscuro"] body::before{content:"";position:fixed;inset:0;
    —la columna de Mas & Co en tres lineas— y en la home colapsaba las dos
    columnas en una. La caja se abre al ancho del eje; lo que tiene que seguir
    angosto para leerse bien (parrafos, items) se limita por su cuenta. */
-.pagina .prosa,#que-hacemos .prosa{max-width:none}
+.pagina .prosa{max-width:none}
 .pagina .prosa h2{max-width:34ch}
-.pagina .prosa p,.pagina .prosa li,#que-hacemos .prosa p{max-width:66ch}
+.pagina .prosa p,.pagina .prosa li{max-width:66ch}
 .tabla{min-width:720px}
 /* El titulo de una muestra ahora lleva a la pagina de su rubro: se ve como
    titulo y se delata como enlace al pasar por encima. */
@@ -457,15 +449,8 @@ html.vit-quieto{overflow:hidden}
 }
 
 /* Celu más corto (7/11/2026): nada se borra del HTML, solo se pliega o se pone en fila (Google lo sigue leyendo entero) */
-.leer-mas{display:none}
 @media (max-width:760px){
   section{padding:40px 0}
-  #que-hacemos .prosa{margin-top:14px}
-  #que-hacemos .solo-abierto{display:none}
-  #que-hacemos.abierto .solo-abierto{display:block}
-  #que-hacemos.abierto .leer-mas{display:none}
-  .leer-mas{display:inline-block;margin:-6px 0 16px;padding:0;background:none;border:0;color:var(--tinta);font:inherit;font-variation-settings:'wdth' 110,'wght' 650;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-  #que-hacemos .enlaces{gap:4px 16px;font-size:.88rem}
   .extras,.fila-muestras{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-5vw;padding:0 5vw 6px;scrollbar-width:none}
   .extras::-webkit-scrollbar,.fila-muestras::-webkit-scrollbar{display:none}
   .extra{flex:0 0 84%;scroll-snap-align:center}
@@ -475,3 +460,264 @@ html.vit-quieto{overflow:hidden}
   .pasos p{margin-top:4px;font-size:.92rem}
   .seccion-bajada{margin-bottom:18px}
 }
+
+
+/* ═══ AZUL (22/12/2026) ═════════════════════════════════════════
+   Felipe: la pagina de siempre, con azul, mas activa y menos vacia
+   al entrar. El azul abre y cierra la pagina; en el medio sigue el
+   papel con acentos azules.
+   ═══════════════════════════════════════════════════════════════ */
+.portada{display:block;min-height:100svh;color:#fff;isolation:isolate;overflow:hidden;
+  padding-top:clamp(84px,12vh,124px);padding-bottom:0}
+.portada::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--portada)}
+/* recorta solo abajo: las letras salen de atras de la linea */
+.gigante{clip-path:inset(-400px -80px -4px -80px)}
+.portada .piso{background:#fff;margin-top:clamp(8px,1.2vh,16px)}
+.portada .bajo-piso{align-items:center;margin-top:clamp(18px,2.6vh,28px)}
+.portada .bajada{text-align:left;max-width:none;font-size:clamp(1.3rem,2.35vw,2.1rem)}
+.portada .bajada em{color:#dbe3f1}
+.portada-boton{background:#fff;color:var(--azul);min-height:54px;padding:15px 34px;font-size:.88rem}
+.portada-boton:hover{transform:translateY(-3px);background:#dbe3f1}
+.portada-boton:active{transform:scale(.97)}
+
+.vivas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,30px);
+  margin-top:clamp(26px,4.4vh,46px);align-items:start}
+.viva{display:block;color:#fff;text-decoration:none}
+.viva:nth-child(2){margin-top:0}.viva:nth-child(1),.viva:nth-child(3){margin-top:44px}
+.viva-nombre{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  font-size:.88rem;margin-bottom:10px;color:#dbe3f1}
+.viva-nombre b{font-variation-settings:'wdth' 112,'wght' 700;font-size:1.02rem;color:#fff}
+/* cada pagina se recorre sola, con pausa arriba y abajo para poder leerla */
+.viva img{display:block;width:100%;height:auto}
+.tira{display:block;will-change:transform}
+.tira.entera{animation:recorrer 30s cubic-bezier(.45,.05,.55,.95) 2.6s infinite alternate}
+.viva:nth-child(2) .tira{animation-duration:34s;animation-delay:1.9s}
+.viva:nth-child(3) .tira{animation-duration:32s;animation-delay:3.2s}
+@keyframes recorrer{0%,6%{transform:none}94%,100%{transform:translateY(-52%)}}
+
+@keyframes aparece{from{opacity:0}}
+
+/* ── la barra sobre el azul ─────────────────────────────────────── */
+header.sobre-azul .marca,header.sobre-azul .menu a{color:#fff}
+header.sobre-azul.pegada{background:var(--portada);border-bottom-color:rgba(255,255,255,.22);backdrop-filter:none}
+.marca{font-variation-settings:'wdth' 125,'wght' 560}
+
+/* .extra p{margin:0} le ganaba y el rotulo quedaba pegado al titulo */
+.extra .extra-rotulo{margin-bottom:12px}
+/* ── el resto de la pagina ──────────────────────────────────────── */
+.progreso{background:#8fa6cf}
+.boton.lleno{background:var(--azul);color:#fff}
+.pasos span{color:var(--azul);font-variation-settings:'wdth' 118,'wght' 800;font-size:clamp(1.2rem,2vw,1.6rem)}
+.extra{transition:background-color .35s,color .35s,transform .45s var(--salida)}
+.extra p,.extra h3,.extra-ir{transition:color .35s}
+.extra:hover{background:var(--azul);border-color:var(--azul);transform:translateY(-6px);color:#fff}
+.extra:hover p,.extra:hover .extra-estado,.extra:hover .extra-ir{color:#fff !important}
+.extra:hover .extra-estado i{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.enlaces a,.seccion-bajada a,.extra-ir,.prosa a{color:var(--azul)}
+#precio .placa{background:var(--azul);border-color:var(--azul)}
+#precio .placa div{border-color:rgba(255,255,255,.28);padding:22px 34px}
+#precio .placa b{color:#fff;font-size:clamp(1.2rem,1.8vw,1.55rem)}#precio .placa span{color:#dbe3f1}
+.tinta{background:var(--azul);color:#fff}
+.tinta .rama,.tinta footer,.pie-enlaces a{color:#dbe3f1}
+.tinta .vias a,.tinta .logo-pie{color:#fff}.tinta .vias a{border-bottom-color:rgba(255,255,255,.35)}
+.tinta footer{border-top-color:rgba(255,255,255,.25)}
+.boton.claro{background:#fff;color:var(--azul)}
+html[data-tema="oscuro"] .enlaces a,html[data-tema="oscuro"] .seccion-bajada a,html[data-tema="oscuro"] .extra-ir,
+html[data-tema="oscuro"] .prosa a,html[data-tema="oscuro"] .pasos span{color:#a8bbdc}
+
+@media (max-width:860px){
+  .portada{padding-top:88px;--corte:18%}
+  .portada .bajo-piso{flex-direction:column;align-items:stretch;gap:18px}
+  /* la barra fija de abajo ya es el boton: aca se repetia y tapaba las paginas */
+  .portada-boton{display:none}
+  /* las paginas en tira: se desliza con el dedo y la segunda asoma */
+  .vivas{display:flex;gap:14px;margin-inline:-5vw;padding-inline:5vw;overflow-x:auto;
+    scroll-snap-type:x mandatory;scroll-padding-inline:5vw;scrollbar-width:none}
+  .vivas::-webkit-scrollbar{display:none}
+  .viva{flex:0 0 74vw;scroll-snap-align:start;order:2}
+  .viva:nth-child(2){order:1}
+  .viva:nth-child(1),.viva:nth-child(3){margin-top:0}
+  .viva-nombre{font-size:.8rem}
+  .fijo{background:var(--tinta)}
+}
+
+@media (max-width:385px){
+  .marca{font-size:.7rem;letter-spacing:.06em}
+  .menu{gap:9px}.menu a{font-size:.66rem}
+}
+
+/* ── los celulares 3D (22/12) ───────────────────────────────────── */
+.viva-marco{display:block;perspective:1300px;padding:4px 0 34px}
+.viva-nombre{width:var(--ancho);max-width:100%;margin-inline:auto;flex-direction:column;align-items:center;gap:2px;margin-bottom:16px}
+.vivas{--ancho:clamp(224px,30vh,296px);--mx:0}
+.viva{--giro:0deg}
+.viva:nth-child(1){--giro:24deg}.viva:nth-child(3){--giro:-24deg}
+.cel{display:block;position:relative;width:var(--ancho);aspect-ratio:9/18.8;margin:0 auto;
+  transform-style:preserve-3d;
+  transform:rotateX(3deg) rotateY(calc(var(--giro) + var(--mx) * 16deg));
+  transition:transform .6s var(--salida);
+  animation:flota 7s ease-in-out infinite alternate}
+.viva:nth-child(2) .cel{animation-delay:-3.5s}.viva:nth-child(3) .cel{animation-delay:-5.2s}
+@keyframes flota{from{translate:0 -6px}to{translate:0 8px}}
+.viva:hover .cel,.viva:focus-visible .cel{transform:rotateY(0deg) scale(1.04)}
+.viva:focus-visible{outline:none}.viva:focus-visible .cel-frente{box-shadow:0 0 0 3px #fff}
+.cel i,.cel-frente{position:absolute;inset:0;border-radius:13%/6.4%}
+.cel i{background:#2b3452}
+.cel i:nth-of-type(1),.cel i:nth-of-type(2){background:#9aa6c8}
+.cel i:last-of-type{box-shadow:0 34px 60px -6px rgba(4,10,48,.55)}
+/* botones del costado */
+.cel::before,.cel::after{content:"";position:absolute;width:4px;border-radius:3px;background:#9aa6c8;transform:translateZ(-9px)}
+.cel::before{left:-3px;top:19%;height:13%}.cel::after{right:-3px;top:25%;height:10%}
+.cel-frente{display:block;background:#05070f;padding:9px;border:1.5px solid #aab4d4}
+.cel-pantalla{display:block;position:relative;overflow:hidden;height:100%;border-radius:11%/5.3%;background:#0b1220}
+/* la isla de la camara y el reflejo del vidrio */
+.cel-frente::before{content:"";position:absolute;z-index:2;top:17px;left:50%;width:30%;height:19px;
+  translate:-50% 0;border-radius:20px;background:#05070f}
+.cel-frente::after{content:"";position:absolute;inset:9px;border-radius:11%/5.3%;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 28%,transparent 42%)}
+.viva:nth-child(1),.viva:nth-child(3){margin-top:36px}
+
+@media (max-width:860px){
+  .portada .vivas{--ancho:min(62vw,300px);gap:6px}
+  .viva{flex:0 0 calc(var(--ancho) + 34px);scroll-snap-align:center}
+  .viva:nth-child(1),.viva:nth-child(3){margin-top:0}
+  .viva:nth-child(1){--giro:-14deg}.viva:nth-child(2){--giro:14deg}.viva:nth-child(3){--giro:-14deg}
+}
+.viva:nth-child(1){--giro:30deg}.viva:nth-child(3){--giro:-30deg}
+@media (max-width:860px){.viva:nth-child(1),.viva:nth-child(3){--giro:-17deg}.viva:nth-child(2){--giro:17deg}}
+
+/* ── celulares mas reales y mas grandes ─────────────────────────── */
+.vivas{--ancho:clamp(262px,41vh,366px)}
+.cel{aspect-ratio:9/19}
+.cel i,.cel-frente{border-radius:15%/7.1%}
+.cel i{background:linear-gradient(100deg,#3b3f47,#8d929c 22%,#4a4e57 50%,#aab0ba 80%,#3b3f47)}
+.cel i:nth-of-type(1),.cel i:nth-of-type(2){background:linear-gradient(100deg,#7d828c,#e4e7ec 24%,#8a8f99 52%,#f2f4f7 78%,#6d727c)}
+.cel::before,.cel::after{width:5px;background:linear-gradient(#c9ced6,#6d727c 40%,#aab0ba)}
+.cel::before{left:-4px}.cel::after{right:-4px}
+.cel-frente{padding:9px;border:0;background:linear-gradient(135deg,#eef0f4,#7d828c 18%,#c3c8d0 46%,#666b75 72%,#dfe2e8);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.cel-frente::before{top:19px;width:31%;height:auto;aspect-ratio:3.5/1;background:
+  radial-gradient(circle at 82% 50%,#27324f 0 9%,#0b0e18 14%,transparent 17%),#000}
+.cel-frente::after{inset:3px;border-radius:14.4%/6.8%;
+  background:linear-gradient(112deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 24%,transparent 36% 74%,rgba(255,255,255,.07))}
+.cel-pantalla{display:flex;flex-direction:column;border-radius:13%/6.1%;box-shadow:0 0 0 6px #030406;margin:0;border:0}
+.cel-estado{display:flex;justify-content:space-between;align-items:center;flex:none;height:42px;padding:2px 9% 0 11%}
+.cel-estado b{font:600 13px/1 system-ui,sans-serif;letter-spacing:0}
+.cel-estado svg{width:19%;height:auto}
+.cel-vista{display:block;flex:1;min-height:0;overflow:hidden}
+.cel-inicio{position:absolute;bottom:7px;left:33%;right:33%;height:4px;border-radius:4px;background:#8b8f98;opacity:.8}
+@media (max-width:860px){
+  .portada .vivas{--ancho:min(72vw,330px)}
+  .cel-estado{height:38px}.cel-frente::before{top:17px}
+}
+
+.portada-acciones{display:flex;gap:12px}
+
+/* ── dia y noche ────────────────────────────────────────────────── */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:abrir-tema .75s cubic-bezier(.65,0,.2,1)}
+@keyframes abrir-tema{from{clip-path:circle(0 at var(--tx) var(--ty))}to{clip-path:circle(var(--tr) at var(--tx) var(--ty))}}
+html.cambiando *,html.cambiando *::before,html.cambiando *::after{transition:none !important}
+/* de noche los telefonos alumbran */
+html[data-tema="oscuro"] .portada::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:-10%;height:75%;pointer-events:none;
+  background:radial-gradient(50% 60% at 50% 60%,rgba(74,116,190,.38),transparent 72%)}
+html[data-tema="oscuro"] .cel i:last-of-type{box-shadow:0 0 70px 4px rgba(96,140,220,.28)}
+
+/* ── rendimiento ────────────────────────────────────────────────── */
+/* lo que no esta en pantalla no se anima */
+.quieta .cel,.quieta .tira{animation-play-state:paused}
+
+/* ── botones de la portada: al lado del texto y con respuesta ────── */
+.portada .bajada{font-size:clamp(1.3rem,2vw,1.8rem)}
+.portada-acciones{flex-wrap:nowrap}
+.portada-acciones .boton{padding:15px 24px;cursor:pointer;touch-action:manipulation}
+.portada-acciones .boton:active{transform:scale(.96);transition-duration:.08s}
+.seccion-bajada a{text-decoration:underline;text-underline-offset:4px}
+
+/* ── los tres planes: dos blancos y el del medio azul, siempre encendido ── */
+.planes{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:clamp(12px,1.6vw,22px);align-items:center;max-width:1080px;margin:clamp(38px,4vw,56px) auto 0}
+.plan{--t:#0b1220;--s:#4a5568;--g:#667085;position:relative;isolation:isolate;display:flex;flex-direction:column;container-type:inline-size;
+  border-radius:22px;color:var(--t);background:#fff;border:1px solid rgba(11,18,32,.12);box-shadow:0 18px 40px -28px rgba(11,18,32,.45)}
+.plan-panel,.plan-pagina{z-index:1}   /* el brillo del medio queda detras */
+.plan-herramienta{--t:#fff;--s:#e6ecf7;--g:#d3ddef;background:linear-gradient(170deg,#44669f,#2a4a82 62%,#24427a);border:2px solid #b9cae8;
+  box-shadow:0 0 0 6px rgba(143,166,207,.22),0 0 64px 4px rgba(91,122,179,.6),0 36px 70px -30px rgba(31,58,104,.8)}
+.plan-cinta{position:absolute;z-index:1;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#1F3A68;padding:8px 20px;border-radius:999px;
+  font-variation-settings:'wdth' 125,'wght' 800;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 8px 22px -8px rgba(11,18,32,.55)}
+.plan-toque{display:flex;flex-direction:column;flex:1;padding:22px;color:inherit;text-decoration:none}
+.plan-herramienta .plan-toque{padding:36px 24px 28px}
+.plan h3{font-variation-settings:'wdth' 112,'wght' 650;font-size:.95rem;line-height:1.15;margin:0;color:var(--s)}
+.plan-herramienta h3{font-size:1.08rem}
+.plan-precio{font-variation-settings:'wdth' 104,'wght' 900;font-size:min(15.5cqw,3.3rem);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:10px 0 0;color:var(--t);white-space:nowrap}
+.plan-herramienta .plan-precio{font-size:min(17.3cqw,5rem);margin-top:12px}
+.plan-oferta{align-self:flex-start;margin:14px 0 0;padding:8px 14px;border-radius:10px;background:#ffd34d;color:#1b2540;font-variation-settings:'wdth' 106,'wght' 780;font-size:min(.92rem,4.1cqw);line-height:1.2;white-space:nowrap}
+.plan-gusto{margin:10px 0 0;color:var(--s);font-size:.82rem}
+.plan ul{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid color-mix(in srgb,var(--t) 14%,transparent)}
+.plan li{position:relative;padding:4px 0 4px 26px;color:var(--t);font-size:.82rem;line-height:1.35}
+.plan-herramienta li{font-size:.88rem;padding-block:5px}
+.plan li::before{content:"";position:absolute;left:0;top:50%;width:17px;height:17px;margin-top:-8.5px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat,#139a57}
+.plan li.no{color:var(--g);text-decoration:line-through;text-decoration-thickness:1px}
+.plan li.no::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/11px no-repeat,#d92d34}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.plan-ir{display:block;margin-top:18px;padding:13px;text-align:center;border-radius:14px;border:1.5px solid var(--t);
+  font-variation-settings:'wdth' 118,'wght' 740;font-size:.86rem;transition:background .2s,color .2s,transform .15s}
+.plan-herramienta .plan-ir{padding:16px;font-size:.96rem;background:#fff;border-color:#fff;color:#1F3A68}
+.plan-toque:hover .plan-ir{background:#0b1220;border-color:#0b1220;color:#fff}
+.plan-herramienta .plan-toque:hover .plan-ir{background:#dbe3f1;border-color:#dbe3f1;color:#1F3A68}
+.plan-toque:active .plan-ir{transform:scale(.97)}
+/* el detalle completo, en /precios/ */
+.detalle{max-width:1080px;margin:clamp(40px,5vw,64px) auto 0;scroll-margin-top:90px}
+.detalle table{width:100%;border-collapse:collapse;font-size:.9rem}
+.detalle th,.detalle td{padding:9px 8px;border-bottom:1px solid var(--linea);text-align:center;color:var(--tinta)}
+.detalle th:first-child{text-align:left;padding-left:0}
+.detalle thead th{font-variation-settings:'wdth' 112,'wght' 750}
+.detalle tbody th{font-weight:400;color:var(--tinta-2)}
+.detalle i{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle}
+.detalle .si{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat,#139a57}.detalle .no{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/12px no-repeat,#d92d34}
+@media (max-width:600px){.detalle table{font-size:.78rem}.detalle th,.detalle td{padding:8px 4px}}
+.planes + .seccion-bajada{margin-top:26px}
+.boton{border-radius:14px}
+.portada-precios{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+@media (max-width:900px){.planes{grid-template-columns:1fr;gap:24px;max-width:420px;margin-inline:auto}}
+@media (max-width:860px){.portada-acciones{width:100%}.portada-precios{flex:1;min-height:54px}}
+
+/* 23/12/2026 (Felipe): cada seccion tiene su color y las lineas pasan por todas sin
+   cortarse. Orden adentro de <main>: el color (-2), UN solo lienzo de lineas (-1) y el
+   contenido. Para que ande, ninguna seccion puede crear su propio plano (isolation). */
+.curvas{z-index:-1}
+.portada{isolation:auto}
+.portada::before,html[data-tema="oscuro"] .portada::after{z-index:-2}
+:root{--fondo-a:#EDEDE7;--fondo-b:#D9E3F2}
+html[data-tema="oscuro"]{--fondo-a:#15305C;--fondo-b:#0B1220}
+#precio::before,#ademas::before,#trabajos::before,#como::before,.tinta::before{
+  content:"";position:absolute;inset:0;z-index:-2;background:var(--fondo-a);transition:background-color .55s ease}
+#ademas::before,#como::before{background:var(--fondo-b)}
+.tinta{background:none}
+.tinta::before{background:var(--azul)}
+html[data-tema="oscuro"] .tinta::before{background:#060B16}
+
+/* 24/12/2026 (Felipe): de dia la portada es clara; el azul oscuro queda para la noche */
+html:not([data-tema="oscuro"]) .portada{color:var(--tinta)}
+html:not([data-tema="oscuro"]) .portada::before{background:var(--fondo-b)}
+html:not([data-tema="oscuro"]) .portada .bajada em{color:var(--tinta-2)}
+html:not([data-tema="oscuro"]) .portada .piso{background:var(--azul)}
+html:not([data-tema="oscuro"]) .portada-boton{background:var(--azul);color:#fff}
+html:not([data-tema="oscuro"]) .portada-precios{background:transparent;color:var(--azul);border-color:var(--azul)}
+html:not([data-tema="oscuro"]) header.sobre-azul .marca,html:not([data-tema="oscuro"]) header.sobre-azul .menu a{color:var(--tinta)}
+html:not([data-tema="oscuro"]) header.sobre-azul.pegada{background:var(--fondo-b);border-bottom-color:var(--linea)}
+html:not([data-tema="oscuro"]) .viva,html:not([data-tema="oscuro"]) .viva-nombre b{color:var(--tinta)}
+html:not([data-tema="oscuro"]) .viva-nombre{color:var(--tinta-2)}
+
+/* ── la intro de la portada: El plano (src/intro/plano.js) ────────── */
+html.intro body{background:var(--fondo-b)}
+html.intro:not(.trazando) :is(header,main,.fijo){visibility:hidden}
+html.intro .tira{animation:none}
+#plano{position:absolute;top:0;left:0;right:0;z-index:75;pointer-events:none;overflow:hidden;contain:strict}
+#plano > svg{position:absolute;inset:0}
+/* casi opaco a proposito: si fuera opaco el navegador no dibujaria lo de atras */
+#plano .papel{position:absolute;inset:0;z-index:9;background:var(--fondo-b);opacity:.999}
+#plano .viva-marco{position:absolute;margin:0;box-sizing:border-box}
+#plano .cel::before,#plano .cel::after{display:none}
+#plano .cel > svg{position:absolute;inset:0}
+#plano .cel > b{position:absolute;top:0;left:-7px;right:-7px;height:2px;margin-top:-1px;background:var(--azul)}
+/* las lineas del fondo aparecen cuando la intro termina */
+.curvas{animation:aparece 1.2s ease-out}

@@ -2,6 +2,7 @@ import { Cabeza } from "./seo/Cabeza"
 import { rutaPorId } from "./seo/rutas"
 import { ldFaq, type Pregunta } from "./seo/ld"
 import { Actualizado } from "./guias"
+import { LISTA } from "./Planes"
 
 const WA = "https://wa.me/5493764615587?text=Hola%2C%20tengo%20una%20consulta"
 
@@ -13,11 +14,11 @@ const WA = "https://wa.me/5493764615587?text=Hola%2C%20tengo%20una%20consulta"
 export const PREGUNTAS: Pregunta[] = [
   {
     q: "¿Cuánto cuesta hacer una página web para mi negocio?",
-    a: "No hay lista de precios: cada página se cotiza según lo que necesite tu negocio, y el presupuesto te lo pasamos por WhatsApp en el día, antes de que pagues nada. Se paga en un solo pago, cuando la ves terminada.",
+    a: `El precio es fijo y está publicado: ${LISTA}, según el plan. Elegís el plan antes de arrancar y no cambia después. Se paga en un solo pago, cuando la ves terminada.`,
   },
   {
     q: "¿Cuánto tarda?",
-    a: "Días, no semanas: depende de lo que lleve la página y de cuándo nos pasás las fotos y la información. El plazo exacto va en el presupuesto. Si algo se demora es porque falta material, y te lo avisamos ese mismo día.",
+    a: "Días, no semanas: depende de lo que lleve la página y de cuándo nos pasás las fotos y la información. Si algo se demora es porque falta material, y te lo avisamos ese mismo día.",
   },
   {
     q: "¿Cómo se paga?",
@@ -29,11 +30,11 @@ export const PREGUNTAS: Pregunta[] = [
   },
   {
     q: "¿Dónde puedo hacer la página web de mi negocio?",
-    a: "Tenés tres opciones: armarla vos en una plataforma como Wix o WordPress, contratar a un freelance o encargarla a un estudio de diseño web. Cambian el tiempo que ponés vos, el diseño y quién te contesta después. En Mas & Co la hacemos por WhatsApp para negocios de toda Argentina, con presupuesto en el día.",
+    a: "Tenés tres opciones: armarla vos en una plataforma como Wix o WordPress, contratar a un freelance o encargarla a un estudio de diseño web. Cambian el tiempo que ponés vos, el diseño y quién te contesta después. En Mas & Co la hacemos por WhatsApp para negocios de toda Argentina, con precio fijo y publicado.",
   },
   {
     q: "¿Cómo creo la página web de mi negocio?",
-    a: "Hay dos caminos: crearla vos con una plataforma como Wix o WordPress, que tienen planes gratis con límites, o que te la haga alguien. Si te la hacemos nosotros, nos pasás fotos e información por WhatsApp, te pasamos el presupuesto en el día y la ves terminada antes de pagarla.",
+    a: "Hay dos caminos: crearla vos con una plataforma como Wix o WordPress, que tienen planes gratis con límites, o que te la haga alguien. Si te la hacemos nosotros, nos pasás fotos e información por WhatsApp, elegís uno de los tres planes con precio fijo y la ves terminada antes de pagarla.",
   },
   {
     q: "¿El dominio queda a mi nombre?",
@@ -41,11 +42,11 @@ export const PREGUNTAS: Pregunta[] = [
   },
   {
     q: "¿Qué pasa después de la entrega?",
-    a: "Podés contratar el mantenimiento, que cubre el dominio, el alojamiento, los respaldos y el soporte. Se cotiza junto con la página y el primer mes es gratis. Si lo interrumpís, el sitio puede salir de línea y se retoma cuando vos decidas.",
+    a: "Podés contratar el mantenimiento, que cubre el dominio, el alojamiento, los respaldos y el soporte. Va aparte del plan y el primer mes es gratis. Si lo interrumpís, el sitio puede salir de línea y se retoma cuando vos decidas.",
   },
   {
     q: "¿Hacen tiendas online, turnos o reservas?",
-    a: "Sí, integrando plataformas de terceros que ya funcionan bien para eso. La suscripción a esa plataforma queda a tu nombre y se cotiza aparte, por cada una.",
+    a: "Sí. Los turnos, las reservas y los cotizadores los hacemos nosotros dentro de la página: son los planes con herramienta y con panel. Para una tienda online con carrito integramos una plataforma de terceros; esa suscripción queda a tu nombre y va aparte.",
   },
   {
     q: "¿Trabajan en todo el país?",

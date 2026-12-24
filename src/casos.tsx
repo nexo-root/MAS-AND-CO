@@ -617,7 +617,7 @@ export function Casos() {
           <h2>¿Tu rubro no está?</h2>
           <p>
             Hacemos páginas para cualquier negocio. Escribinos por WhatsApp con tu rubro y te pasamos
-            ejemplos y el presupuesto en el día.
+            ejemplos de tu rubro.
           </p>
           <Testimonios lista={TESTIMONIOS} />
           <div className="acciones">

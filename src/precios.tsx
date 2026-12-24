@@ -2,14 +2,15 @@ import { Cabeza } from "./seo/Cabeza"
 import { ORIGEN, rutaPorId } from "./seo/rutas"
 import { ldFaq, ldServicio, type Pregunta } from "./seo/ld"
 import { Actualizado } from "./guias"
+import { Planes, PlanesDetalle, PLANES, pesos, DESDE, HASTA, LISTA } from "./Planes"
 
-const WA = "https://wa.me/5493764615587?text=Hola%2C%20quiero%20pedir%20presupuesto%20para%20la%20p%C3%A1gina%20de%20mi%20negocio"
+const WA = "https://wa.me/5493764615587?text=Hola%2C%20quiero%20la%20p%C3%A1gina%20web%20de%20mi%20negocio"
 
 /* La pagina que ataca la busqueda de mayor intencion del rubro: "cuanto cuesta
    una pagina web en Argentina". Los estudios que rankean ahi contestan con un
-   rango. Nosotros no publicamos precio (decision de Felipe, 11/09/2026: cada
-   pagina se cotiza por presupuesto y el numero se pasa por WhatsApp), asi que
-   la pagina contesta con lo que publica el mercado y con como se cotiza la tuya.
+   rango. Desde el 12/12/2026 nosotros contestamos con el precio: tres planes
+   fijos (Planes.tsx, el unico lugar donde se escriben los numeros). Antes era
+   todo por presupuesto (decision del 11/09/2026, que Felipe cambio).
 
    Las cifras de terceros son las que cada estudio publica en su propio sitio,
    con nombre y fecha. No se inventa ni se redondea: si cambian, se actualiza
@@ -20,13 +21,13 @@ const MERCADO = [
     que: "Landing page (una sola pantalla)",
     faro: "$80.000 a $150.000",
     dwc: "$250.000 a $1.200.000",
-    nos: "Por presupuesto",
+    nos: `Plan Página, ${DESDE}`,
   },
   {
     que: "Página institucional (varias secciones)",
     faro: "$180.000 a $350.000",
     dwc: "$1.000.000 a $3.000.000",
-    nos: "Por presupuesto, en el día",
+    nos: `${DESDE} a ${HASTA}, precio fijo`,
   },
   {
     que: "Tienda online",
@@ -38,18 +39,18 @@ const MERCADO = [
     que: "Mantenimiento mensual",
     faro: "$15.000 a $40.000",
     dwc: "$60.000 a $200.000",
-    nos: "Se cotiza con la página; el primer mes es gratis",
+    nos: "Va aparte; el primer mes es gratis",
   },
 ]
 
 const FAQ: Pregunta[] = [
   {
     q: "¿Cuánto cuesta una página web en Argentina en 2026?",
-    a: "Según los estudios que publican sus precios, una página institucional cuesta entre $180.000 y $350.000 en los estudios más accesibles y hasta $3.000.000 en agencias corporativas. En Mas & Co no hay lista de precios: cada página se cotiza según lo que necesite tu negocio (un catálogo con fichas por producto o el tratamiento de fotos cambian el trabajo), y el presupuesto te lo pasamos por WhatsApp en el día. Lista en días.",
+    a: `Según los estudios que publican sus precios, una página institucional cuesta entre $180.000 y $350.000 en los estudios más accesibles y hasta $3.000.000 en agencias corporativas. En Mas & Co el precio es fijo y está publicado: ${LISTA}, según el plan. Se paga en un solo pago, cuando la ves terminada. Lista en días.`,
   },
   {
     q: "¿Cuánto sale una página web en Argentina?",
-    a: "Según lo que publican los estudios, una página institucional sale entre $180.000 y $350.000 en los más accesibles y más de $1.000.000 en las agencias corporativas, y una landing arranca en $80.000. En Mas & Co se cotiza por presupuesto para cada negocio y te lo pasamos en el día.",
+    a: `Según lo que publican los estudios, una página institucional sale entre $180.000 y $350.000 en los más accesibles y más de $1.000.000 en las agencias corporativas, y una landing arranca en $80.000. En Mas & Co sale ${LISTA}, según el plan, en un solo pago al final.`,
   },
   {
     q: "¿Qué tarifario manejan los diseñadores web en Argentina?",
@@ -57,15 +58,15 @@ const FAQ: Pregunta[] = [
   },
   {
     q: "¿Cuánto cuesta una página web profesional para un negocio chico?",
-    a: "Una página institucional con varias secciones y dominio propio cuesta entre $180.000 y $350.000 en los estudios más accesibles de Argentina, según lo que publican en sus sitios. En Mas & Co no hay lista de precios: te pasamos el presupuesto por WhatsApp en el día.",
+    a: `Una página institucional con varias secciones y dominio propio cuesta entre $180.000 y $350.000 en los estudios más accesibles de Argentina, según lo que publican en sus sitios. En Mas & Co arranca en ${DESDE}, con diseño propio y en un solo pago al final.`,
   },
   {
-    q: "¿Qué define el precio de tu página?",
-    a: "Tres cosas: cuántas secciones lleva, si tiene catálogo con una ficha por producto, y cuánto trabajo piden las fotos. Lo que no lo encarece: no hay oficina, ni reuniones, ni intermediarios. Nos contás qué necesitás por WhatsApp, lo armamos con tus fotos y tu información, y lo ves terminado en tu celular antes de pagarlo. El diseño es propio, no una plantilla.",
+    q: "¿Qué diferencia hay entre los tres planes?",
+    a: `${PLANES.map((p) => `${p.nombre} (${pesos(p.precio)}): ${p.para.replace(/\.$/, "").replace(/^Para /, "para ")}`).join(". ")}. Los tres llevan diseño propio, tus fotos y tu información, y el dominio a tu nombre.`,
   },
   {
-    q: "¿Tienen lista de precios?",
-    a: "No. Cada página se presupuesta para el negocio que la pide, y el número te lo pasamos antes de que pagues nada, por escrito y sin letra chica: qué incluye, qué no y cuánto sale. Aparte van solo las suscripciones a plataformas de terceros (turnos, reservas, tienda) y el mantenimiento, y solo si los querés.",
+    q: "¿El precio puede cambiar después?",
+    a: "No. Elegís el plan antes de que arranquemos y ese es el precio. Si en el camino querés sumar algo que es de otro plan, te lo decimos antes de hacerlo. Aparte van solo las suscripciones a plataformas de terceros y el mantenimiento, y solo si los querés.",
   },
   {
     q: "¿Cómo se paga?",
@@ -73,11 +74,11 @@ const FAQ: Pregunta[] = [
   },
   {
     q: "¿Qué es el mantenimiento y cuánto cuesta?",
-    a: "Cubre el dominio, el alojamiento, los respaldos y el soporte. Se cotiza junto con la página y el primer mes es gratis. Si lo interrumpís, el sitio puede salir de línea y se retoma cuando quieras.",
+    a: "Cubre el dominio, el alojamiento, los respaldos y el soporte. Va aparte del plan y el primer mes es gratis. Si lo interrumpís, el sitio puede salir de línea y se retoma cuando quieras.",
   },
   {
     q: "¿Cuánto tarda?",
-    a: "Días, no semanas: depende de lo que lleve la página y de cuándo nos pasás las fotos y la información. El plazo exacto va en el presupuesto.",
+    a: "Días, no semanas: depende de lo que lleve la página y de cuándo nos pasás las fotos y la información.",
   },
 ]
 
@@ -91,7 +92,7 @@ export function Precios() {
           ldFaq(FAQ),
           ldServicio(
             "Página web institucional a medida",
-            "Diseño y desarrollo de una página web institucional para un negocio, con diseño propio, lista en días. Se cotiza por presupuesto.",
+            `Diseño y desarrollo de una página web institucional para un negocio, con diseño propio, lista en días. Precio fijo: ${LISTA}, según el plan.`,
             ORIGEN + ruta.path,
           ),
         ]}
@@ -105,24 +106,21 @@ export function Precios() {
         <p className="respuesta">
           Una página institucional para un negocio cuesta entre $180.000 y $350.000 en los
           estudios más accesibles del país, y arriba de $1.000.000 en las agencias
-          corporativas. En Mas &amp; Co no hay lista de precios: <b>cada página se cotiza para
-          el negocio que la pide</b>, te pasamos el presupuesto por WhatsApp en el día, y la
-          pagás en un solo pago cuando la ves terminada. Lista en días.
+          corporativas. En Mas &amp; Co <b>el precio es fijo y está publicado: {LISTA}</b>,
+          según el plan. La pagás en un solo pago, cuando la ves terminada. Lista en días.
         </p>
         <Actualizado iso={ruta.actualizado} />
 
-        <div className="placa">
-          <div><b>Por presupuesto</b><span>Te lo pasamos en el día</span></div>
-          <div><b>Un solo pago</b><span>Al final, cuando la ves</span></div>
-          <div><b>En días</b><span>De principio a fin</span></div>
-        </div>
+        <h2 className="oculto">Los tres planes</h2>
+        <Planes />
+        <PlanesDetalle />
 
         <div className="prosa">
           <h2>Lo que cotiza el mercado</h2>
           <p>
             Los números no son nuestros: son los que cada estudio publica en su propio sitio,
-            con su nombre y su fecha. Los ponemos para que sepas contra qué comparar el
-            presupuesto que te pasemos.
+            con su nombre y su fecha. Los ponemos para que sepas contra qué comparar
+            nuestros precios.
           </p>
           <div className="tabla-scroll">
             <table className="tabla">
@@ -152,7 +150,7 @@ export function Precios() {
             sitios. Un dominio .com.ar cuesta además unos $8.500 por año.
           </p>
 
-          <h2>Qué incluye el presupuesto</h2>
+          <h2>Qué incluyen los tres planes</h2>
           <ul>
             <li>El diseño, hecho para tu negocio. No es una plantilla con tu logo encima.</li>
             <li>El desarrollo completo: la página funcionando, rápida y lista para publicar.</li>
@@ -165,9 +163,10 @@ export function Precios() {
           <h2>Qué va aparte, y por qué</h2>
           <p>
             Dos cosas, y solo si las necesitás. <b>Las plataformas de terceros</b>: si querés
-            turnos, reservas o una tienda, la suscripción a esa plataforma queda a tu nombre y la
-            paga tu negocio, no nosotros. Y <b>el mantenimiento</b>: el dominio, el alojamiento,
-            los respaldos y el soporte, que se cotiza junto con la página, con el primer mes
+            una tienda online con carrito, la suscripción a esa plataforma queda a tu nombre y la
+            paga tu negocio, no nosotros. Los turnos y las reservas los hacemos nosotros y ya
+            están en los planes. Y <b>el mantenimiento</b>: el dominio, el alojamiento,
+            los respaldos y el soporte, que va aparte del plan, con el primer mes
             gratis. Si algún día lo cortás, el sitio puede salir de línea y se retoma cuando
             quieras.
           </p>
@@ -192,7 +191,7 @@ export function Precios() {
 
           <div className="acciones">
             <a className="boton lleno" href={WA} target="_blank" rel="noopener">
-              Pedí tu presupuesto
+              Escribinos
             </a>
           </div>
           <p className="enlaces">

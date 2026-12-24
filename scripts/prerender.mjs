@@ -21,11 +21,16 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { dirname, extname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { chromium } from "playwright"
+import { build } from "vite"
 
 const RAIZ = dirname(dirname(fileURLToPath(import.meta.url)))
 const DOCS = join(RAIZ, "docs")
 const ORIGEN = "https://masandcoweb.com"
 const rutas = JSON.parse(readFileSync(join(RAIZ, "src/seo/rutas.json"), "utf8"))
+/* Los precios se leen de src/Planes.tsx, el unico lugar donde se escriben. */
+const fuentePlanes = readFileSync(join(RAIZ, "src/Planes.tsx"), "utf8")
+const planes = [...fuentePlanes.matchAll(/nombre: "([^"]+)",\s+precio: (\d+)/g)].map((m) => `${m[1]} $${Number(m[2]).toLocaleString("es-AR")}`)
+if (planes.length !== 3) throw new Error("prerender: no pude leer los tres planes de src/Planes.tsx")
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -42,6 +47,16 @@ const MIME = {
 
 /* el cascaron que dejo Vite: se guarda ANTES de pisarlo con la home */
 const cascaron = readFileSync(join(DOCS, "index.html"), "utf8")
+
+/* La intro de la portada (src/intro/plano.js) va achicada adentro del HTML de la portada y
+   de ninguna otra: no suma archivos ni peso al resto. La clase «intro» se pone en la
+   cabecera para que el primer cuadro ya sea el papel vacio. No corre si se vuelve con el
+   boton de atras ni si se entra a una seccion (#precio), y si la letra no llega en 2,5 s
+   se muestra la pagina sin intro. */
+const [{ output }] = [await build({ root: RAIZ, configFile: false, publicDir: false, logLevel: "warn",
+  build: { write: false, lib: { entry: join(RAIZ, "src/intro/plano.js"), formats: ["iife"], name: "plano" } } })].flat()
+const intro = output[0].code.trim().replaceAll("</", "<\\/")
+const arranque = `(function(r,n){if(!location.hash&&!(n&&n.type==="back_forward")){r.classList.add("intro");setTimeout(function(){r.classList.contains("trazando")||(r.classList.remove("intro"),dispatchEvent(new Event("intro-fin")))},2500)}})(document.documentElement,performance.getEntriesByType("navigation")[0])`
 
 /* servidor minimo: archivos de docs/, y el cascaron para toda ruta sin extension */
 const servidor = createServer((req, res) => {
@@ -88,7 +103,24 @@ for (const r of rutas) {
      pone la direccion absoluta de ESTE servidor local. Guardados asi, en la web
      publicada el navegador los pedia a 127.0.0.1 (26/09/2026: 6 paginas, dos
      errores en consola cada una). Se dejan relativos a la raiz. */
-  const html = (await pagina.content()).replaceAll(`http://127.0.0.1:${puerto}`, "")
+  /* La portada se hidrata (ver src/main.tsx): React necesita un comentario entre dos
+     textos pegados, y al guardar el DOM esa marca se pierde. */
+  if (r.path === "/") await pagina.evaluate(() => {
+    const raiz = document.getElementById("root")
+    const textos = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT)
+    const pegados = []
+    while (textos.nextNode()) if (textos.currentNode.nextSibling?.nodeType === 3) pegados.push(textos.currentNode)
+    for (const t of pegados) t.after(document.createComment(" "))
+    raiz.dataset.lista = ""
+  })
+  let html = (await pagina.content()).replaceAll(`http://127.0.0.1:${puerto}`, "")
+    /* los estilos van adentro del HTML: sin ese viaje extra al servidor el primer
+       pintado sale antes */
+    .replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
+      (_, f) => `<style>${readFileSync(join(DOCS, f), "utf8")}</style>`)
+  if (r.path === "/") html = html
+    .replace(/(<meta name="viewport"[^>]*>)/, (m) => `${m}<script>${arranque}</script>`)
+    .replace("</body>", () => `<script>${intro}</script></body>`)
   const carpeta = join(DOCS, r.path)
   mkdirSync(carpeta, { recursive: true })
   writeFileSync(join(carpeta, "index.html"), html, "utf8")
@@ -152,14 +184,14 @@ writeFileSync(
   join(DOCS, "llms.txt"),
   `# Mas & Co
 
-> Agencia de diseño y desarrollo de páginas web para negocios en Argentina. Es la rama de tecnología del grupo Mas (CMD y Mas & Sons), una familia que construye desde 2010, y trabaja con negocios de todo el país. Cada página se cotiza por presupuesto para el negocio que la pide, se entrega en días, no en meses, y se paga en un solo pago, al verla terminada. Diseño propio, no plantillas. Todo el proceso es por WhatsApp.
+> Agencia de diseño y desarrollo de páginas web para negocios en Argentina. Es la rama de tecnología del grupo Mas (CMD y Mas & Sons), una familia que construye desde 2010, y trabaja con negocios de todo el país. Trabaja con tres planes de precio fijo y publicado, entrega en días, no en meses, y se paga en un solo pago, al verla terminada. Diseño propio, no plantillas. Todo el proceso es por WhatsApp.
 
 ## Datos clave
 
-- Precio: por presupuesto, según lo que necesite el negocio (catálogo con fichas por producto, tratamiento de fotos). No hay lista de precios: se cotiza por WhatsApp en el día.
-- Plazo: días, no semanas; el plazo exacto va en cada presupuesto y se cuenta desde que se recibe el material del negocio.
+- Precio: fijo y publicado, en pesos argentinos y en un solo pago: ${planes.join(" · ")}. Detalle en ${ORIGEN}/precios/.
+- Plazo: días, no semanas; se cuenta desde que se recibe el material del negocio.
 - Pago: un solo pago, al final, cuando se ve la página terminada en un enlace de prueba. Si no gusta, no se paga.
-- Mantenimiento opcional (dominio, alojamiento, respaldos, soporte): se cotiza junto con la página, primer mes gratis.
+- Mantenimiento opcional (dominio, alojamiento, respaldos, soporte): va aparte del plan, primer mes gratis.
 - El dominio se registra a nombre del cliente.
 - Además de la página: turnos, reservas y cuotas con un panel para el dueño, y asistente de WhatsApp con IA que contesta precios, horarios y disponibilidad.
 - Casos reales (${ORIGEN}/casos/): M1 Pintura y Carrocería, taller de chapa y pintura (m1talleres.com, en línea desde noviembre de 2026), Crédito Finan, consultora de crédito (creditofinan.com, en línea desde julio de 2026) y El Arbolito, alojamiento en Pehuén-Có (pehuencoalquileres.com, en línea desde agosto de 2026).

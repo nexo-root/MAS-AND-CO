@@ -1,6 +1,7 @@
 import { Cabeza } from "./seo/Cabeza"
 import { rutaPorId } from "./seo/rutas"
 import { ldFaq, type Pregunta } from "./seo/ld"
+import { LISTA } from "./Planes"
 
 const WA = "https://wa.me/5493764615587?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio"
 
@@ -36,7 +37,7 @@ const GRATIS_FAQ: Pregunta[] = [
   },
   {
     q: "¿Cuánto cuesta que me hagan una página web?",
-    a: "Según lo que publican los estudios de Argentina, una página institucional cuesta entre $180.000 y $350.000 en los más accesibles y más de $1.000.000 en las agencias grandes. En Mas & Co se cotiza por presupuesto y te lo pasamos en el día.",
+    a: `Según lo que publican los estudios de Argentina, una página institucional cuesta entre $180.000 y $350.000 en los más accesibles y más de $1.000.000 en las agencias grandes. En Mas & Co el precio es fijo y está publicado: ${LISTA}, según el plan.`,
   },
   {
     q: "¿Qué conviene si quiero vender online con carrito?",
@@ -192,7 +193,7 @@ const INSTAGRAM_FAQ: Pregunta[] = [
   },
   {
     q: "¿Cuánto cuesta tener las dos?",
-    a: "Instagram es gratis, salvo que pagues anuncios. La página web cuesta el trabajo de hacerla y el dominio: un .com.ar sale $8.500 por año en NIC Argentina (agosto de 2026). En Mas & Co la página se cotiza por presupuesto y te lo pasamos en el día.",
+    a: `Instagram es gratis, salvo que pagues anuncios. La página web cuesta el trabajo de hacerla y el dominio: un .com.ar sale $8.500 por año en NIC Argentina (agosto de 2026). En Mas & Co la página tiene precio fijo: ${LISTA}, según el plan.`,
   },
 ]
 
@@ -331,7 +332,7 @@ const WHATSAPP_FAQ: Pregunta[] = [
   },
   {
     q: "¿Cuánto cuesta una página web que lleve a WhatsApp?",
-    a: "Se cotiza por presupuesto según lo que necesite tu negocio, y te lo pasamos por WhatsApp en el día. La pagás en un solo pago, cuando la ves terminada.",
+    a: `El precio es fijo y está publicado: ${LISTA}, según el plan. La pagás en un solo pago, cuando la ves terminada.`,
   },
 ]
 
