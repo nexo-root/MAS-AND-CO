@@ -57,7 +57,7 @@ const cascaron = readFileSync(join(DOCS, "index.html"), "utf8")
 const [{ output }] = [await build({ root: RAIZ, configFile: false, publicDir: false, logLevel: "warn",
   build: { write: false, lib: { entry: join(RAIZ, "src/intro/plano.js"), formats: ["iife"], name: "plano" } } })].flat()
 const intro = output[0].code.trim().replaceAll("</", "<\\/")
-const arranque = `(function(r,n){if(!location.hash&&!(n&&n.type==="back_forward")){r.classList.add("intro");setTimeout(function(){r.classList.contains("trazando")||(r.classList.remove("intro"),dispatchEvent(new Event("intro-fin")))},2500)}})(document.documentElement,performance.getEntriesByType("navigation")[0])`
+const arranque = `(function(r,n){if(!location.hash&&!(n&&n.type==="back_forward")){history.scrollRestoration="manual";scrollTo(0,0);r.classList.add("intro");setTimeout(function(){r.classList.contains("trazando")||(r.classList.remove("intro"),dispatchEvent(new Event("intro-fin")))},2500)}})(document.documentElement,performance.getEntriesByType("navigation")[0])`
 
 /* servidor minimo: archivos de docs/, y el cascaron para toda ruta sin extension */
 const servidor = createServer((req, res) => {

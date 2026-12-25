@@ -34,11 +34,16 @@
     an.forEach((a) => a.cancel())
     capa?.remove()
     raiz.classList.remove('intro', 'trazando')
-    for (const e of ['wheel', 'touchmove', 'keydown', 'resize']) removeEventListener(e, terminar)
+    for (const e of ['wheel', 'touchmove', 'keydown']) removeEventListener(e, terminar)
+    removeEventListener('resize', alCambiar)
     removeEventListener('scroll', alBajar)
     dispatchEvent(new Event('intro-fin'))
   }
   const alBajar = () => { if (scrollY > 4) terminar() }
+  /* En el celular la barra del navegador (la de Instagram, sobre todo) cambia el alto apenas
+     abre: eso no corta la intro. Un cambio de ancho (girar el telefono) si. */
+  const ancho = innerWidth
+  const alCambiar = () => { if (innerWidth !== ancho || innerWidth > 700) terminar() }
   // tiempos en segundos
   const mover = (el, cuadros, t, d, e = LLENA, fill = 'both') => { an.push(el.animate(cuadros, { duration: d * 1000, delay: t * 1000, easing: e, fill })) }
   // espera a que los cuadros salgan parejos (tres seguidos), con un tope de 0,7 s
@@ -149,7 +154,8 @@
       const ya = document.timeline.currentTime; an.forEach((a) => { a.startTime = ya })
     })
     // si la persona ya quiere bajar o tocar algo, no se la frena
-    for (const e of ['wheel', 'touchmove', 'keydown', 'resize']) addEventListener(e, terminar, { passive: true })
+    for (const e of ['wheel', 'touchmove', 'keydown']) addEventListener(e, terminar, { passive: true })
+    addEventListener('resize', alCambiar)
     addEventListener('scroll', alBajar, { passive: true })
     Promise.all(an.map((a) => a.finished)).then(terminar, () => {})
   }
